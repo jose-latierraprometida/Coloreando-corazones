@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:2160px;height:3840px;overflow:hidden;background:#EDE7D6;color:#2B2420;font-family:'Google Sans',sans-serif}
+#cam{position:absolute;inset:0;transform-origin:1080px 1850px}
+svg{position:absolute;inset:0}
+.copy{position:absolute;left:380px;width:1400px;top:1975px;text-align:center;font-style:italic;font-size:46px;line-height:1.5;color:#3a302a}
+.small{position:absolute;left:0;width:2160px;top:2700px;text-align:center;font-size:34px;letter-spacing:.26em;text-transform:uppercase;color:#6b5d4c}
+#fx{position:absolute;inset:0;pointer-events:none}
+</style></head><body>
+<div id="cam">
+<svg id="s" width="2160" height="3840"><defs>
+ <filter id="cloud"><feTurbulence type="fractalNoise" baseFrequency=".003" numOctaves="4" seed="8"/><feColorMatrix type="saturate" values="0"/></filter>
+ <filter id="fleck"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="12"/><feColorMatrix type="matrix" values="0 0 0 0 .36  0 0 0 0 .29  0 0 0 0 .2  -40 0 0 0 9.0"/></filter>
+</defs>
+<rect width="2160" height="3840" fill="#EDE7D6"/>
+<rect width="2160" height="3840" filter="url(#cloud)" opacity=".10" style="mix-blend-mode:multiply"/>
+<rect width="2160" height="3840" filter="url(#fleck)" opacity=".28"/>
+</svg>
+<div class="copy" id="copy">Un encuentro para volver a mirarte con ternura<br>y abrazar al niño que fuiste.</div>
+<div class="small" id="small">Sábado y domingo · Oriente Antioqueño</div>
+</div>
+<svg id="fx" width="2160" height="3840"><defs>
+ <filter id="grain"><feTurbulence id="gt" type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="1"/><feColorMatrix type="saturate" values="0"/></filter>
+ <radialGradient id="vig" cx="50%" cy="48%" r="75%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3d2f1f" stop-opacity=".30"/></radialGradient>
+ <radialGradient id="leak"><stop offset="0" stop-color="#E9B777" stop-opacity=".30"/><stop offset="1" stop-color="#E9B777" stop-opacity="0"/></radialGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+</defs>
+<circle id="leakc" r="1400" fill="url(#leak)" style="mix-blend-mode:multiply"/>
+<g id="dust" filter="url(#soft)"></g>
+<rect width="2160" height="3840" filter="url(#grain)" opacity=".16" style="mix-blend-mode:multiply"/>
+<rect width="2160" height="3840" fill="url(#vig)"/>
+<rect id="black" width="2160" height="3840" fill="#1c1714"/>
+</svg>
+<script src="../tipografia/lettering.js"></script>
+<script>
+const s=document.getElementById('s'),NS='http://www.w3.org/2000/svg',INK='#2B2420',TERRA='#9B5137',CX=1080;
+const mk=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||s).appendChild(e);return e;};
+const word=(t,o)=>{const w=drawRaiz(s,t,o);const g=[...s.lastChild.firstChild.children];g.forEach(x=>x.dataset.tf=x.getAttribute('transform'));return {w,g};};
+// Arco
+const af=inkFilter(s,34,INK,{seed:31}); const arch=mk('g',{filter:`url(#${af})`});
+const A=(x1,x2,top,bot)=>{const r=(x2-x1)/2;return `M${x1} ${bot} V${top+r} A${r} ${r} 0 0 1 ${x2} ${top+r} V${bot}`;};
+const a1=mk('path',{d:A(250,1910,600,2300),fill:'none',stroke:'#000','stroke-width':6,pathLength:1,'stroke-dasharray':'1 1'},arch);
+const a2=mk('path',{d:A(284,1876,634,2300),fill:'none',stroke:'#000','stroke-width':3.2,pathLength:1,'stroke-dasharray':'1 1'},arch);
+const base=mk('line',{y1:2300,y2:2300,stroke:'#000','stroke-width':6},arch);
+// Sol
+const sf=inkFilter(s,110,TERRA,{seed:17}); const sun=mk('g',{filter:`url(#${sf})`}); const SY=930;
+const sunR=mk('g',{},sun);
+const sc=mk('circle',{cx:CX,cy:SY,r:44,fill:'none',stroke:'#000','stroke-width':13,pathLength:1,'stroke-dasharray':'1 1'},sun);
+const rays=[];for(let i=0;i<16;i++){rays.push(mk('line',{stroke:'#000','stroke-width':9,'stroke-linecap':'round'},sunR));}
+// Textos
+const R=word('RETIRO',{x:CX,y:1190,cap:46,color:INK,track:80,weight:15,seed:2,align:'center'});
+const ln=mk('g',{opacity:.7}); const l1=mk('line',{y1:1167,y2:1167,stroke:INK,'stroke-width':2.5},ln), l2=mk('line',{y1:1167,y2:1167,stroke:INK,'stroke-width':2.5},ln);
+const o={track:46};
+const cap=Math.min(200,...['SANACIÓN','DEL NIÑO','INTERIOR'].map(t=>1240/measureRaiz(t,Object.assign({cap:100},o))*100));
+const T1=word('SANACIÓN',Object.assign({},o,{cap,x:CX,y:1470,color:INK,seed:41,align:'center'}));
+const T2=word('DEL NIÑO',Object.assign({},o,{cap,x:CX,y:1470+cap*1.6,color:INK,seed:42,align:'center'}));
+const T3=word('INTERIOR',Object.assign({},o,{cap,x:CX,y:1470+cap*3.2,color:INK,seed:43,align:'center'}));
+const D=word('26 & 27',{x:CX,y:2565,cap:170,color:TERRA,track:40,seed:51,align:'center'});
+const DM=word('DICIEMBRE',{x:CX,y:2657,cap:46,color:INK,track:70,weight:15,seed:52,align:'center'});
+const rule=mk('line',{y1:2850,y2:2850,stroke:INK,'stroke-width':2,opacity:.6});
+const pf=inkFilter(s,40,INK,{seed:61}); const cta=mk('g',{filter:`url(#${pf})`});
+const C=word('RESERVA TU LUGAR',{x:CX,y:2971,cap:36,color:INK,track:56,weight:15,seed:62,align:'center'});
+const pill=mk('rect',{x:CX-C.w/2-80,y:2897,width:C.w+160,height:114,rx:57,fill:'none',stroke:'#000','stroke-width':4.5,pathLength:1,'stroke-dasharray':'1 1'},cta);
+const B=word('BY COLOREANDO CORAZONES',{x:CX,y:3100,cap:28,color:'#6b5d4c',track:56,weight:15,seed:5,align:'center'});
+// Partículas de luz
+const dust=document.getElementById('dust'); const P=[];
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+for(let i=0;i<46;i++){P.push({x:rnd()*2160,y:rnd()*3840,r:2.5+rnd()*5.5,sp:18+rnd()*40,ph:rnd()*6.28,a:.25+rnd()*.5,c:mk('circle',{fill:'#B8894F'},dust)});}
+// ---- timeline ----
+const cl=v=>Math.max(0,Math.min(1,v)), eo=v=>1-Math.pow(1-cl(v),3), eio=v=>{v=cl(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;};
+const stamp=(W,start,stag,dur=.38)=>W.g.forEach((g,i)=>{const p=eo((t0-start-i*stag)/dur);g.style.opacity=p;g.setAttribute('transform',`translate(0 ${(-14*(1-p)).toFixed(2)}) `+g.dataset.tf);});
+const fade=(el,start,dur,dy=0,blur=0)=>{const p=eo((t0-start)/dur);el.style.opacity=p;el.style.transform=`translateY(${dy*(1-p)}px)`;if(blur)el.style.filter=`blur(${blur*(1-p)}px)`;};
+let t0=0; const TOTAL=9;
+window.setT=function(t){t0=t;
+ document.getElementById('black').setAttribute('opacity',(1-eio(t/1.1)).toFixed(3));
+ document.getElementById('cam').style.transform=`scale(${1.06-0.06*eio(t/TOTAL)})`;
+ const pa=eio((t-.3)/1.8); a1.setAttribute('stroke-dashoffset',1-pa); a2.setAttribute('stroke-dashoffset',1-eio((t-.45)/1.8));
+ const pb=eo((t-.5)/1.4); base.setAttribute('x1',CX-880*pb); base.setAttribute('x2',CX+880*pb);
+ sc.setAttribute('stroke-dashoffset',1-eio((t-.7)/.9));
+ sunR.setAttribute('transform',`rotate(${t*5} ${CX} ${SY})`);
+ rays.forEach((l,i)=>{const p=eo((t-.9-i*.035)/.6),a=i/16*Math.PI*2,r1=74,r2=r1+((i%2?22:40)*p);
+  l.setAttribute('x1',CX+Math.cos(a)*r1);l.setAttribute('y1',SY+Math.sin(a)*r1);l.setAttribute('x2',CX+Math.cos(a)*r2);l.setAttribute('y2',SY+Math.sin(a)*r2);l.style.opacity=p>0?1:0;});
+ stamp(R,1.3,.05);
+ const pl=eo((t-1.5)/.7); l1.setAttribute('x1',CX-R.w/2-60-140*pl);l1.setAttribute('x2',CX-R.w/2-60); l2.setAttribute('x1',CX+R.w/2+60);l2.setAttribute('x2',CX+R.w/2+60+140*pl); ln.style.opacity=pl>0?.7:0;
+ stamp(T1,1.8,.07); stamp(T2,2.35,.07); stamp(T3,2.9,.07);
+ fade(document.getElementById('copy'),3.7,1.0,24,8);
+ stamp(D,4.5,.09,.45); stamp(DM,5.1,.04);
+ fade(document.getElementById('small'),5.4,.8,14,4);
+ const pr=eo((t-5.8)/.6); rule.setAttribute('x1',CX-140*pr); rule.setAttribute('x2',CX+140*pr);
+ pill.setAttribute('stroke-dashoffset',1-eio((t-6.0)/.9)); stamp(C,6.3,.03); stamp(B,6.8,.025);
+ const lk=document.getElementById('leakc'); lk.setAttribute('cx',300+1500*(t/TOTAL)); lk.setAttribute('cy',900+400*Math.sin(t*.5));
+ P.forEach(p=>{const y=((p.y-p.sp*t*3)%3840+3840)%3840;p.c.setAttribute('cx',p.x+Math.sin(t*.8+p.ph)*30);p.c.setAttribute('cy',y);p.c.setAttribute('r',p.r);p.c.setAttribute('opacity',(p.a*(.6+.4*Math.sin(t*1.7+p.ph))*eio((t-.4)/1.5)).toFixed(3));});
+ document.getElementById('gt').setAttribute('seed',1+Math.floor(t*24)%97);
+};
+setT(0);
+</script></body></html>
