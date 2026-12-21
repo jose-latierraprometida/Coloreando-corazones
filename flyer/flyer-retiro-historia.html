@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:2160px;height:3840px;overflow:hidden;background:#EDE7D6;color:#2B2420;font-family:'Google Sans',sans-serif}
+svg{position:absolute;inset:0}
+.copy{position:absolute;left:380px;width:1400px;top:1975px;text-align:center;font-style:italic;font-size:46px;line-height:1.5;color:#3a302a}
+.small{position:absolute;left:0;width:2160px;text-align:center;font-size:34px;letter-spacing:.26em;text-transform:uppercase;color:#6b5d4c}
+</style></head><body>
+<svg id="s" width="2160" height="3840"><defs>
+ <radialGradient id="vig" cx="50%" cy="48%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5a4a30" stop-opacity=".18"/></radialGradient>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix type="saturate" values="0"/></filter>
+ <filter id="cloud"><feTurbulence type="fractalNoise" baseFrequency=".003" numOctaves="4" seed="8"/><feColorMatrix type="saturate" values="0"/></filter>
+ <filter id="fleck"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="12"/><feColorMatrix type="matrix" values="0 0 0 0 .36  0 0 0 0 .29  0 0 0 0 .2  -40 0 0 0 9.0"/></filter>
+</defs>
+<rect width="2160" height="3840" fill="#EDE7D6"/>
+<rect width="2160" height="3840" filter="url(#cloud)" opacity=".10" style="mix-blend-mode:multiply"/>
+<rect width="2160" height="3840" filter="url(#fleck)" opacity=".28"/>
+</svg>
+<div class="copy">Un encuentro para volver a mirarte con ternura<br>y abrazar al niño que fuiste.</div>
+<div class="small" style="top:2700px">Sábado y domingo · Oriente Antioqueño</div>
+<script src="../tipografia/lettering.js"></script>
+<script>
+const s=document.getElementById('s'),NS='http://www.w3.org/2000/svg',INK='#2B2420',TERRA='#9B5137',CX=1080;
+const mk=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||s).appendChild(e);return e;};
+// Arco entintado a mano (doble línea)
+const af=inkFilter(s,34,INK,{seed:31});
+const arch=mk('g',{filter:`url(#${af})`});
+const A=(x1,x2,top,bot)=>{const r=(x2-x1)/2;return `M${x1} ${bot} V${top+r} A${r} ${r} 0 0 1 ${x2} ${top+r} V${bot}`;};
+mk('path',{d:A(250,1910,600,2300),fill:'none',stroke:'#000','stroke-width':6},arch);
+mk('path',{d:A(284,1876,634,2300),fill:'none',stroke:'#000','stroke-width':3.2},arch);
+mk('line',{x1:200,y1:2300,x2:1960,y2:2300,stroke:'#000','stroke-width':6},arch);
+// Sol en terracota
+const sf=inkFilter(s,110,TERRA,{seed:17});
+const sun=mk('g',{filter:`url(#${sf})`}); const SY=930;
+mk('circle',{cx:CX,cy:SY,r:44,fill:'none',stroke:'#000','stroke-width':13},sun);
+for(let i=0;i<16;i++){const a=i/16*Math.PI*2,r1=74,r2=i%2?96:114;
+ mk('line',{x1:CX+Math.cos(a)*r1,y1:SY+Math.sin(a)*r1,x2:CX+Math.cos(a)*r2,y2:SY+Math.sin(a)*r2,stroke:'#000','stroke-width':9,'stroke-linecap':'round'},sun);}
+// RETIRO
+const rw=drawRaiz(s,'RETIRO',{x:CX,y:1190,cap:46,color:INK,track:80,weight:15,seed:2,align:'center'});
+const ln=mk('g',{opacity:.7});
+mk('line',{x1:CX-rw/2-200,y1:1167,x2:CX-rw/2-60,y2:1167,stroke:INK,'stroke-width':2.5},ln);
+mk('line',{x1:CX+rw/2+60,y1:1167,x2:CX+rw/2+200,y2:1167,stroke:INK,'stroke-width':2.5},ln);
+// Título
+const o={track:46};
+const cap=Math.min(200,...['SANACIÓN','DEL NIÑO','INTERIOR'].map(t=>1240/measureRaiz(t,Object.assign({cap:100},o))*100));
+drawRaiz(s,'SANACIÓN',Object.assign({},o,{cap,x:CX,y:1470,color:INK,seed:41,align:'center'}));
+drawRaiz(s,'DEL NIÑO',Object.assign({},o,{cap,x:CX,y:1470+cap*1.6,color:INK,seed:42,align:'center'}));
+drawRaiz(s,'INTERIOR',Object.assign({},o,{cap,x:CX,y:1470+cap*3.2,color:INK,seed:43,align:'center'}));
+// Fechas
+drawRaiz(s,'26 & 27',{x:CX,y:2565,cap:170,color:TERRA,track:40,seed:51,align:'center'});
+const dw=drawRaiz(s,'DICIEMBRE',{x:CX,y:2657,cap:46,color:INK,track:70,weight:15,seed:52,align:'center'});
+// Footer
+mk('line',{x1:CX-140,y1:2850,x2:CX+140,y2:2850,stroke:INK,'stroke-width':2,opacity:.6});
+const pf=inkFilter(s,40,INK,{seed:61});
+const cta=mk('g',{filter:`url(#${pf})`});
+const cw=drawRaiz(s,'RESERVA TU LUGAR',{x:CX,y:2971,cap:36,color:INK,track:56,weight:15,seed:62,align:'center'});
+mk('rect',{x:CX-cw/2-80,y:2897,width:cw+160,height:114,rx:55,fill:'none',stroke:'#000','stroke-width':4.5},cta);
+const bw=drawRaiz(s,'BY COLOREANDO CORAZONES',{x:CX,y:3100,cap:28,color:'#6b5d4c',track:56,weight:15,seed:5,align:'center'});
+mk('rect',{width:2160,height:3840,filter:'url(#paper)',opacity:.13,style:'mix-blend-mode:multiply'});
+mk('rect',{width:2160,height:3840,fill:'url(#vig)'});
+</script></body></html>
