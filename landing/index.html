@@ -37,7 +37,7 @@ section{padding-block:clamp(100px,13vw,180px)}
 .rz svg{display:block;max-width:100%;height:auto;overflow:visible}
 .rz.c svg{margin-inline:auto}
 .rz svg+svg{margin-top:-.32em}
-.glow{filter:drop-shadow(0 0 18px rgba(242,178,122,.3))}
+.glow{filter:drop-shadow(0 0 20px rgba(242,178,122,.32)) drop-shadow(0 2px 1px rgba(0,0,0,.25))}
 .kick{font-size:20px;letter-spacing:.03em;opacity:.8;margin-bottom:22px}
 .lt .kick{color:var(--terra);opacity:1}
 .ttl{font-size:clamp(36px,4.8vw,60px);margin-bottom:30px}
@@ -53,6 +53,7 @@ section{padding-block:clamp(100px,13vw,180px)}
 .hero{position:relative;padding:0;min-height:100svh}
 .hero .scene{position:absolute;inset:0;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
 .hero .scene img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:.5}
+.hero .scene::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 42% at 50% 38%,rgba(8,5,4,.62),transparent 75%)}
 .hero>*:not(.scene){position:relative}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:32px}
 .nav .rz{font-size:22px}
@@ -60,9 +61,10 @@ section{padding-block:clamp(100px,13vw,180px)}
 .htxt{padding-block:60px 50px}
 .htxt .eyeb{font-size:28px;margin-bottom:34px}
 .h1{font-size:clamp(48px,8.2vw,114px)}
-.lead{font-size:clamp(22px,2.4vw,27px);font-style:italic;max-width:640px;margin:38px auto 0;opacity:.94}
+.lead{font-size:clamp(22px,2.4vw,27px);font-style:italic;max-width:640px;margin:38px auto 0;opacity:.8}
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;margin-top:40px;font-size:20px}
 .facts i{font-style:normal;opacity:.45}
+.pe{color:#F2B27A}.dim{opacity:.72}.date h3{color:#FFF3DC}
 .vbox{max-width:940px;margin:0 auto;border:1px solid rgba(246,217,168,.35);border-radius:8px;padding:12px;background:rgba(11,7,5,.35)}
 .vsl{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#000}
 .vsl>img{width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
@@ -161,9 +163,9 @@ footer{text-align:center;padding:50px 0 60px;font-size:18px;color:var(--muted)}
 <nav class="wrap nav"><span class="rz" data-t="COLOREANDO CORAZONES" data-tr="40" role="img" aria-label="Coloreando Corazones"></span><a href="#reserva">Reservar</a></nav>
 <div class="wrap htxt c">
 <span class="rz c eyeb" data-t="RETIRO" data-tr="80" role="img" aria-label="Retiro"></span>
-<h1 class="rz c h1 glow" data-t="SANACIÓN|DEL NIÑO|INTERIOR" data-tr="42" aria-label="Sanación del niño interior"></h1>
+<h1 class="rz c h1 glow" data-t="SANACIÓN|DEL NIÑO|INTERIOR" data-grad data-tr="42" aria-label="Sanación del niño interior"></h1>
 <p class="lead">Un encuentro para volver a mirarte con ternura y abrazar al niño que fuiste.</p>
-<div class="facts"><span>Oriente Antioqueño</span><i>·</i><span>Sábado 26 o domingo 27 de diciembre</span><i>·</i><span>Retiro de un día</span></div>
+<div class="facts"><span class="pe">Oriente Antioqueño</span><i>·</i><span class="pe">Sábado 26 o domingo 27 de diciembre</span><i>·</i><span class="dim">Retiro de un día</span></div>
 </div>
 <div class="wrap" style="padding-bottom:120px">
 <div class="vbox"><div class="vsl" id="vsl"><img src="img/atardecer-16x9.jpg" alt="Montañas en forma de corazón al atardecer"><button class="play" id="play" aria-label="Reproducir video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></button><p class="vmsg" id="vmsg" role="status">Aquí se reproducirá el video de presentación.</p></div>
@@ -173,31 +175,31 @@ footer{text-align:center;padding:50px 0 60px;font-size:18px;color:var(--muted)}
 
 <section id="test" class="c"><div class="wrap">
 <p class="kick">Antes de reservar</p>
-<h2 class="rz c ttl glow" data-t="ESTE RETIRO|ES PARA TI" data-tr="30" aria-label="¿Este retiro es para ti?"></h2>
+<h2 class="rz c ttl glow" data-t="ESTE RETIRO|ES PARA TI" data-grad data-tr="30" aria-label="¿Este retiro es para ti?"></h2>
 <p class="sub">Cuatro preguntas. Menos de un minuto. Responde con el corazón.</p>
 <div class="quiz" id="quiz" aria-live="polite"></div>
 </div></section>
 
 <section id="vivir"><div class="wrap">
 <p class="kick c">El día</p>
-<h2 class="rz c ttl glow" data-t="LO QUE VIVIRÁS" data-tr="30" aria-label="Lo que vivirás"></h2>
+<h2 class="rz c ttl glow" data-t="LO QUE VIVIRÁS" data-grad data-tr="30" aria-label="Lo que vivirás"></h2>
 <ul class="viv" id="viv"></ul>
 </div></section>
 
 <section id="lugar" class="lugar c"><div class="wrap">
 <svg class="mt" id="mt" viewBox="-200 -170 400 190" aria-hidden="true"></svg>
 <p class="kick">Dónde</p>
-<h2 class="rz c big glow" data-t="ORIENTE|ANTIOQUEÑO" data-tr="34" aria-label="Oriente Antioqueño"></h2>
+<h2 class="rz c big glow" data-t="ORIENTE|ANTIOQUEÑO" data-grad data-tr="34" aria-label="Oriente Antioqueño"></h2>
 <p>Un día entre montañas, agua y silencio, lejos del ruido, para escucharte de verdad.</p>
 <p class="note" style="margin-top:18px" id="lugarExacto"></p>
 </div></section>
 
 <section id="fechas" class="c"><div class="wrap">
 <p class="kick">Cuándo</p>
-<h2 class="rz c ttl glow" data-t="ELIGE TU DÍA" data-tr="30" aria-label="Elige tu día"></h2>
+<h2 class="rz c ttl glow" data-t="ELIGE TU DÍA" data-grad data-tr="30" aria-label="Elige tu día"></h2>
 <div class="dates">
-<div class="date"><span class="rz c" data-t="26" data-tr="30" role="img" aria-label="26"></span><h3>Sábado 26 de diciembre</h3><p class="hor"></p></div>
-<div class="date"><span class="rz c" data-t="27" data-tr="30" role="img" aria-label="27"></span><h3>Domingo 27 de diciembre</h3><p class="hor"></p></div>
+<div class="date"><span class="rz c pe" data-t="26" data-tr="30" role="img" aria-label="26"></span><h3>Sábado 26 de diciembre</h3><p class="hor"></p></div>
+<div class="date"><span class="rz c pe" data-t="27" data-tr="30" role="img" aria-label="27"></span><h3>Domingo 27 de diciembre</h3><p class="hor"></p></div>
 </div>
 <p class="one">Cada retiro es de un solo día. Elige el tuyo.</p>
 <p style="margin-top:34px"><a class="btn solid" href="#reserva">Reservar mi lugar</a></p>
@@ -314,8 +316,16 @@ document.querySelectorAll('.rz').forEach(el=>{
  const color=getComputedStyle(el).color,tr=+el.dataset.tr||30;
  el.dataset.t.split('|').forEach(line=>{
   const svg=mk('svg',{'aria-hidden':'true'},el);
-  const w=drawRaiz(svg,line,{x:0,y:100,cap:100,color,track:tr,seed:seed++});
+  const grad='grad' in el.dataset;
+  const w=drawRaiz(svg,line,{x:0,y:100,cap:100,color:grad?'#ffffff':color,track:tr,seed:seed++});
   svg.setAttribute('viewBox',`-20 -55 ${w+40} 185`);svg.style.width=((w+40)/100)+'em';
+  if(grad){
+   const id='lv'+(seed++),defs=svg.querySelector('defs'),ink=svg.lastChild;
+   const lg=mk('linearGradient',{id:id+'g',gradientUnits:'userSpaceOnUse',x1:0,y1:-8,x2:0,y2:108},defs);
+   mk('stop',{offset:0,'stop-color':'#FFF6E4'},lg);mk('stop',{offset:.55,'stop-color':'#F8DDB0'},lg);mk('stop',{offset:1,'stop-color':'#F2B27A'},lg);
+   const m=mk('mask',{id:id+'m',maskUnits:'userSpaceOnUse',x:-20,y:-55,width:w+40,height:185},defs);m.appendChild(ink);
+   mk('rect',{x:-20,y:-55,width:w+40,height:185,fill:`url(#${id}g)`,mask:`url(#${id}m)`},svg);
+  }
  });
 });
 {const svg=$('mt'),g=mk('g',{filter:`url(#${inkFilter(svg,90,'#F6D9A8',{seed:23})})`},svg);
