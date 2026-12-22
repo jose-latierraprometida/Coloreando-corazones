@@ -17,7 +17,7 @@ svg{position:absolute;inset:0}
 <rect width="2160" height="3840" filter="url(#fleck)" opacity=".28"/>
 </svg>
 <div class="copy">Un encuentro para volver a mirarte con ternura<br>y abrazar al niño que fuiste.</div>
-<div class="small" id="dias">Sábado y domingo</div>
+<div class="small" id="dias">Sábado o domingo</div>
 <script src="../tipografia/lettering.js"></script>
 <script>
 const s=document.getElementById('s'),NS='http://www.w3.org/2000/svg',INK='#2B2420',TERRA='#9B5137',CX=1080;
@@ -60,7 +60,11 @@ drawRaiz(s,'ORIENTE ANTIOQUEÑO',Object.assign({},LO,{cap:lcap,x:CX,y:MY+70+lcap
 const LB=MY+70+lcap;
 // Fecha
 mk('line',{x1:CX-150,y1:LB+75,x2:CX+150,y2:LB+75,stroke:INK,'stroke-width':3,opacity:.55});
-drawRaiz(s,'26 & 27 DICIEMBRE',{x:CX,y:LB+75+60+80,cap:80,color:INK,track:44,seed:51,align:'center'});
+{const DO={cap:80,color:INK,track:44,seed:51,align:'left'},yb=LB+75+60+80,gap=230;
+ const w1=measureRaiz('26',DO),w2=measureRaiz('27 DICIEMBRE',DO),x0=CX-(w1+gap+w2)/2;
+ drawRaiz(s,'26',Object.assign({},DO,{x:x0,y:yb}));
+ drawRaiz(s,'27 DICIEMBRE',Object.assign({},DO,{x:x0+w1+gap,y:yb,seed:53}));
+ const t=mk('text',{x:x0+w1+gap/2-4,y:yb-2,'text-anchor':'middle','font-family':'Google Sans','font-style':'italic','font-size':84,fill:INK});t.textContent='o';}
 const DB=LB+75+60+80;
 document.getElementById('dias').style.top=(DB+40)+'px';
 // Reserva y firma
