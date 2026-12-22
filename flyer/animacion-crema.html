@@ -1,0 +1,137 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+#cam{position:absolute;inset:0;transform-origin:1080px 1900px}
+#fx,#black{position:absolute;inset:0;pointer-events:none}
+#black{background:#1c1714}
+html,body{margin:0;width:2160px;height:3840px;overflow:hidden;background:#EDE7D6;color:#2B2420;font-family:'Google Sans',sans-serif}
+svg{position:absolute;inset:0}
+.copy{position:absolute;left:230px;width:1700px;top:1880px;text-align:center;font-style:italic;font-size:60px;line-height:1.35;color:#3a302a}
+.small{position:absolute;left:0;width:2160px;text-align:center;font-size:60px;letter-spacing:.18em;text-transform:uppercase;color:#4a3d32;top:2815px}
+</style></head><body>
+<div id="cam">
+<svg id="s" width="2160" height="3840"><defs>
+ <radialGradient id="vig" cx="50%" cy="48%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5a4a30" stop-opacity=".18"/></radialGradient>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix type="saturate" values="0"/></filter>
+ <filter id="cloud"><feTurbulence type="fractalNoise" baseFrequency=".003" numOctaves="4" seed="8"/><feColorMatrix type="saturate" values="0"/></filter>
+ <filter id="fleck"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="12"/><feColorMatrix type="matrix" values="0 0 0 0 .36  0 0 0 0 .29  0 0 0 0 .2  -40 0 0 0 9.0"/></filter>
+</defs>
+<rect width="2160" height="3840" fill="#EDE7D6"/>
+<rect width="2160" height="3840" filter="url(#cloud)" opacity=".10" style="mix-blend-mode:multiply"/>
+<rect width="2160" height="3840" filter="url(#fleck)" opacity=".28"/>
+</svg>
+<div class="copy">Un encuentro para volver a mirarte con ternura<br>y abrazar al niño que fuiste.</div>
+<div class="small" id="dias">Sábado o domingo</div>
+<div class="small" id="unDia" style="font-size:80px;font-weight:500;letter-spacing:.01em;text-transform:none;color:#8a4530">Retiro de un día · elige tu fecha</div>
+</div>
+<canvas id="fx" width="2160" height="3840"></canvas>
+<div id="black"></div>
+<script src="../tipografia/lettering.js"></script>
+<script>const REC=[];const _dr=window.drawRaiz;window.drawRaiz=function(svg,t,o){const w=_dr(svg,t,o);const g=[...svg.lastChild.firstChild.children];g.forEach(x=>x.dataset.tf=x.getAttribute("transform")||"");REC.push({t,g,w});return w;};</script>
+<script>
+const s=document.getElementById('s'),NS='http://www.w3.org/2000/svg',INK='#2B2420',TERRA='#9B5137',CX=1080;
+const mk=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||s).appendChild(e);return e;};
+// Arco entintado a mano (doble línea)
+const af=inkFilter(s,34,INK,{seed:31});
+const arch=mk('g',{filter:`url(#${af})`});
+const A=(x1,x2,top,bot)=>{const r=(x2-x1)/2;return `M${x1} ${bot} V${top+r} A${r} ${r} 0 0 1 ${x2} ${top+r} V${bot}`;};
+const AB=1935;
+mk('path',{d:A(250,1910,440,AB),fill:'none',stroke:'#000','stroke-width':6},arch);
+mk('path',{d:A(284,1876,474,AB),fill:'none',stroke:'#000','stroke-width':3.2},arch);
+mk('line',{x1:200,y1:AB,x2:1960,y2:AB,stroke:'#000','stroke-width':6},arch);
+// Sol en terracota
+const sf=inkFilter(s,110,TERRA,{seed:17});
+const sun=mk('g',{filter:`url(#${sf})`}); const SY=730;
+mk('circle',{cx:CX,cy:SY,r:44,fill:'none',stroke:'#000','stroke-width':13},sun);
+for(let i=0;i<16;i++){const a=i/16*Math.PI*2,r1=74,r2=i%2?96:114;
+ mk('line',{x1:CX+Math.cos(a)*r1,y1:SY+Math.sin(a)*r1,x2:CX+Math.cos(a)*r2,y2:SY+Math.sin(a)*r2,stroke:'#000','stroke-width':9,'stroke-linecap':'round'},sun);}
+// RETIRO
+const rw=drawRaiz(s,'RETIRO',{x:CX,y:995,cap:60,color:INK,track:80,weight:15,seed:2,align:'center'});
+const ln=mk('g',{opacity:.7});
+mk('line',{x1:CX-rw/2-210,y1:965,x2:CX-rw/2-60,y2:965,stroke:INK,'stroke-width':3},ln);
+mk('line',{x1:CX+rw/2+60,y1:965,x2:CX+rw/2+210,y2:965,stroke:INK,'stroke-width':3},ln);
+// Título
+const o={track:46};
+const cap=Math.min(165,...['SANACIÓN','DEL NIÑO','INTERIOR'].map(t=>1240/measureRaiz(t,Object.assign({cap:100},o))*100));
+const T0=1085+cap;
+drawRaiz(s,'SANACIÓN',Object.assign({},o,{cap,x:CX,y:T0,color:INK,seed:41,align:'center'}));
+drawRaiz(s,'DEL NIÑO',Object.assign({},o,{cap,x:CX,y:T0+cap*1.55,color:INK,seed:42,align:'center'}));
+drawRaiz(s,'INTERIOR',Object.assign({},o,{cap,x:CX,y:T0+cap*3.1,color:INK,seed:43,align:'center'}));
+document.querySelector('.copy').style.top=(T0+cap*3.1+70)+'px';
+// UBICACIÓN: montañas entintadas + nombre grande en terracota
+const mf=inkFilter(s,90,TERRA,{seed:23});
+const mt=mk('g',{filter:`url(#${mf})`}); const MY=2155;
+mk('path',{d:`M${CX-190} ${MY} L${CX-95} ${MY-95} L${CX-40} ${MY-45} L${CX+45} ${MY-150} L${CX+190} ${MY}`,fill:'none',stroke:'#000','stroke-width':12,'stroke-linejoin':'round','stroke-linecap':'round'},mt);
+mk('path',{d:`M${CX+12} ${MY-110} L${CX+45} ${MY-95} L${CX+78} ${MY-110}`,fill:'none',stroke:'#000','stroke-width':8,'stroke-linecap':'round','stroke-linejoin':'round'},mt);
+const LO={track:34};
+const lcap=Math.min(150,1840/measureRaiz('ORIENTE ANTIOQUEÑO',Object.assign({cap:100},LO))*100);
+drawRaiz(s,'ORIENTE ANTIOQUEÑO',Object.assign({},LO,{cap:lcap,x:CX,y:MY+70+lcap,color:TERRA,seed:33,align:'center'}));
+const LB=MY+70+lcap;
+// Fecha
+mk('line',{x1:CX-150,y1:LB+75,x2:CX+150,y2:LB+75,stroke:INK,'stroke-width':3,opacity:.55});
+{const DO={cap:80,color:INK,track:44,seed:51,align:'left'},yb=LB+75+60+80,gap=230;
+ const w1=measureRaiz('26',DO),w2=measureRaiz('27 DICIEMBRE',DO),x0=CX-(w1+gap+w2)/2;
+ drawRaiz(s,'26',Object.assign({},DO,{x:x0,y:yb}));
+ drawRaiz(s,'27 DICIEMBRE',Object.assign({},DO,{x:x0+w1+gap,y:yb,seed:53}));
+ const t=mk('text',{x:x0+w1+gap/2-4,y:yb-2,'text-anchor':'middle','font-family':'Google Sans','font-style':'italic','font-size':84,fill:INK});t.textContent='o';}
+const DB=LB+75+60+80;
+document.getElementById('dias').style.top=(DB+40)+'px';
+document.getElementById('unDia').style.top=(DB+40+100)+'px';
+// Reserva y firma
+const pf=inkFilter(s,40,INK,{seed:61});
+const cta=mk('g',{filter:`url(#${pf})`});
+const PY=DB+40+100+100+90;
+const cw=drawRaiz(s,'RESERVA TU LUGAR',{x:CX,y:PY+48+60,cap:60,color:INK,track:52,weight:15,seed:62,align:'center'});
+mk('rect',{x:CX-cw/2-95,y:PY,width:cw+190,height:156,rx:78,fill:'none',stroke:'#000','stroke-width':5},cta);
+drawRaiz(s,'BY COLOREANDO CORAZONES',{x:CX,y:PY+156+80+50,cap:50,color:'#6b5d4c',track:56,weight:15,seed:5,align:'center'});
+window.BOTTOM=PY+156+80+50;
+mk('rect',{width:2160,height:3840,filter:'url(#paper)',opacity:.13,style:'mix-blend-mode:multiply'});
+mk('rect',{width:2160,height:3840,fill:'url(#vig)'});
+</script>
+<script>
+const cl=v=>Math.max(0,Math.min(1,v)),eo=v=>1-Math.pow(1-cl(v),3),eio=v=>{v=cl(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;};
+let t0=0;
+const R=k=>REC.find(r=>r.t===k);
+const stamp=(W,st,stag,dur=.45)=>W.g.forEach((g,i)=>{const p=eo((t0-st-i*stag)/dur);g.style.opacity=p;g.setAttribute('transform',`translate(0 ${(-16*(1-p)).toFixed(2)}) `+g.dataset.tf);});
+const fadeEl=(e,st,dur,dy=0,blur=0)=>{const p=eo((t0-st)/dur);e.style.opacity=p;e.style.transform=`translateY(${dy*(1-p)}px)`;e.style.filter=blur?`blur(${blur*(1-p)}px)`:'';};
+const dash=e=>{e.setAttribute('pathLength',1);e.setAttribute('stroke-dasharray','1 1');return e;};
+const [a1,a2,base]=[...arch.children]; dash(a1);dash(a2);
+const sunC=sun.querySelector('circle'); dash(sunC); const rays=[...sun.querySelectorAll('line')];
+const sunR=document.createElementNS(NS,'g'); sun.appendChild(sunR); rays.forEach(r=>sunR.appendChild(r));
+const RS=rays.map(r=>[+r.getAttribute('x1'),+r.getAttribute('y1'),+r.getAttribute('x2'),+r.getAttribute('y2')]);
+const mts=[...mt.children]; mts.forEach(dash);
+const pill=cta.querySelector('rect'); dash(pill);
+const oT=s.querySelector('text'); const lines=[...ln.children];
+const rule=[...s.children].find(e=>e.tagName==='line'&&e.getAttribute('opacity')==='0.55');
+const copy=document.querySelector('.copy'),dias=document.getElementById('dias'),unDia=document.getElementById('unDia');
+// polvo y luz
+const fx=document.getElementById('fx'),x=fx.getContext('2d');
+let sd=9;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
+const P=[];for(let i=0;i<55;i++)P.push({x:rnd()*2160,y:rnd()*3840,r:2+rnd()*5,sp:10+rnd()*28,ph:rnd()*6.3,a:.15+rnd()*.35});
+const TOTAL=12;
+window.setT=function(t){t0=t;
+ document.getElementById('black').style.opacity=1-eio(t/1.4);
+ document.getElementById('cam').style.transform=`scale(${1.06-0.06*eio(t/TOTAL)})`;
+ a1.setAttribute('stroke-dashoffset',1-eio((t-.3)/1.8)); a2.setAttribute('stroke-dashoffset',1-eio((t-.45)/1.8));
+ const pb=eo((t-.5)/1.4); base.setAttribute('x1',1080-880*pb); base.setAttribute('x2',1080+880*pb);
+ sunC.setAttribute('stroke-dashoffset',1-eio((t-.8)/.9));
+ sunR.setAttribute('transform',`rotate(${t*4} 1080 ${SY})`);
+ rays.forEach((l,i)=>{const p=eo((t-1.0-i*.035)/.6),[x1,y1,x2,y2]=RS[i];l.setAttribute('x2',x1+(x2-x1)*p);l.setAttribute('y2',y1+(y2-y1)*p);l.style.opacity=p>0?1:0;});
+ stamp(R('RETIRO'),1.6,.05);
+ const pl=eo((t-1.8)/.7); lines.forEach((l,i)=>{l.style.opacity=pl;l.style.transformOrigin=i?'left':'right';l.style.transformBox='fill-box';l.style.transform=`scaleX(${pl})`;});
+ stamp(R('SANACIÓN'),2.1,.07); stamp(R('DEL NIÑO'),2.6,.07); stamp(R('INTERIOR'),3.1,.07);
+ fadeEl(copy,3.8,1.2,24,8);
+ mts.forEach((m,i)=>m.setAttribute('stroke-dashoffset',1-eio((t-4.6-i*.5)/1.0)));
+ stamp(R('ORIENTE ANTIOQUEÑO'),5.0,.05,.5);
+ const pr=eo((t-6.0)/.6); rule.setAttribute('x1',1080-150*pr); rule.setAttribute('x2',1080+150*pr);
+ stamp(R('26'),6.3,.08); oT.style.opacity=eo((t-6.5)/.5); stamp(R('27 DICIEMBRE'),6.6,.05);
+ fadeEl(dias,7.3,.9,14,4); fadeEl(unDia,7.8,1.0,18,6);
+ pill.setAttribute('stroke-dashoffset',1-eio((t-8.4)/1.0)); stamp(R('RESERVA TU LUGAR'),8.7,.03); stamp(R('BY COLOREANDO CORAZONES'),9.3,.025);
+ x.clearRect(0,0,2160,3840);
+ const lx=300+1500*(t/TOTAL),ly=900+500*Math.sin(t*.45);
+ let g=x.createRadialGradient(lx,ly,0,lx,ly,1400);g.addColorStop(0,'rgba(233,170,100,.16)');g.addColorStop(1,'rgba(233,170,100,0)');
+ x.globalCompositeOperation='multiply';x.fillStyle=g;x.fillRect(0,0,2160,3840);x.globalCompositeOperation='source-over';
+ P.forEach(p=>{const y=((p.y-p.sp*t*2.5)%3840+3840)%3840,xx=p.x+Math.sin(t*.6+p.ph)*24;const a=p.a*(.55+.45*Math.sin(t*1.6+p.ph))*eio((t-.5)/2);x.fillStyle=`rgba(150,105,60,${a})`;x.beginPath();x.arc(xx,y,p.r,0,7);x.fill();});
+};
+setT(0);
+</script></body></html>
