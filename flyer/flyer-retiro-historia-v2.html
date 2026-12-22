@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:2160px;height:3840px;overflow:hidden;background:#EDE7D6;color:#2B2420;font-family:'Google Sans',sans-serif}
+svg{position:absolute;inset:0}
+.copy{position:absolute;left:330px;width:1500px;top:1880px;text-align:center;font-style:italic;font-size:56px;line-height:1.4;color:#3a302a}
+.small{position:absolute;left:0;width:2160px;text-align:center;font-size:50px;letter-spacing:.22em;text-transform:uppercase;color:#4a3d32;top:2815px}
+</style></head><body>
+<svg id="s" width="2160" height="3840"><defs>
+ <radialGradient id="vig" cx="50%" cy="48%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5a4a30" stop-opacity=".18"/></radialGradient>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix type="saturate" values="0"/></filter>
+ <filter id="cloud"><feTurbulence type="fractalNoise" baseFrequency=".003" numOctaves="4" seed="8"/><feColorMatrix type="saturate" values="0"/></filter>
+ <filter id="fleck"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="12"/><feColorMatrix type="matrix" values="0 0 0 0 .36  0 0 0 0 .29  0 0 0 0 .2  -40 0 0 0 9.0"/></filter>
+</defs>
+<rect width="2160" height="3840" fill="#EDE7D6"/>
+<rect width="2160" height="3840" filter="url(#cloud)" opacity=".10" style="mix-blend-mode:multiply"/>
+<rect width="2160" height="3840" filter="url(#fleck)" opacity=".28"/>
+</svg>
+<div class="copy">Un encuentro para volver a mirarte con ternura<br>y abrazar al niño que fuiste.</div>
+<div class="small" id="dias">Sábado y domingo</div>
+<script src="../tipografia/lettering.js"></script>
+<script>
+const s=document.getElementById('s'),NS='http://www.w3.org/2000/svg',INK='#2B2420',TERRA='#9B5137',CX=1080;
+const mk=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||s).appendChild(e);return e;};
+// Arco entintado a mano (doble línea)
+const af=inkFilter(s,34,INK,{seed:31});
+const arch=mk('g',{filter:`url(#${af})`});
+const A=(x1,x2,top,bot)=>{const r=(x2-x1)/2;return `M${x1} ${bot} V${top+r} A${r} ${r} 0 0 1 ${x2} ${top+r} V${bot}`;};
+const AB=2110;
+mk('path',{d:A(250,1910,480,AB),fill:'none',stroke:'#000','stroke-width':6},arch);
+mk('path',{d:A(284,1876,514,AB),fill:'none',stroke:'#000','stroke-width':3.2},arch);
+mk('line',{x1:200,y1:AB,x2:1960,y2:AB,stroke:'#000','stroke-width':6},arch);
+// Sol en terracota
+const sf=inkFilter(s,110,TERRA,{seed:17});
+const sun=mk('g',{filter:`url(#${sf})`}); const SY=790;
+mk('circle',{cx:CX,cy:SY,r:44,fill:'none',stroke:'#000','stroke-width':13},sun);
+for(let i=0;i<16;i++){const a=i/16*Math.PI*2,r1=74,r2=i%2?96:114;
+ mk('line',{x1:CX+Math.cos(a)*r1,y1:SY+Math.sin(a)*r1,x2:CX+Math.cos(a)*r2,y2:SY+Math.sin(a)*r2,stroke:'#000','stroke-width':9,'stroke-linecap':'round'},sun);}
+// RETIRO
+const rw=drawRaiz(s,'RETIRO',{x:CX,y:1060,cap:60,color:INK,track:80,weight:15,seed:2,align:'center'});
+const ln=mk('g',{opacity:.7});
+mk('line',{x1:CX-rw/2-210,y1:1030,x2:CX-rw/2-60,y2:1030,stroke:INK,'stroke-width':3},ln);
+mk('line',{x1:CX+rw/2+60,y1:1030,x2:CX+rw/2+210,y2:1030,stroke:INK,'stroke-width':3},ln);
+// Título
+const o={track:46};
+const cap=Math.min(165,...['SANACIÓN','DEL NIÑO','INTERIOR'].map(t=>1240/measureRaiz(t,Object.assign({cap:100},o))*100));
+const T0=1150+cap;
+drawRaiz(s,'SANACIÓN',Object.assign({},o,{cap,x:CX,y:T0,color:INK,seed:41,align:'center'}));
+drawRaiz(s,'DEL NIÑO',Object.assign({},o,{cap,x:CX,y:T0+cap*1.55,color:INK,seed:42,align:'center'}));
+drawRaiz(s,'INTERIOR',Object.assign({},o,{cap,x:CX,y:T0+cap*3.1,color:INK,seed:43,align:'center'}));
+document.querySelector('.copy').style.top=(T0+cap*3.1+70)+'px';
+// UBICACIÓN: montañas entintadas + nombre grande en terracota
+const mf=inkFilter(s,90,TERRA,{seed:23});
+const mt=mk('g',{filter:`url(#${mf})`}); const MY=2330;
+mk('path',{d:`M${CX-190} ${MY} L${CX-95} ${MY-95} L${CX-40} ${MY-45} L${CX+45} ${MY-150} L${CX+190} ${MY}`,fill:'none',stroke:'#000','stroke-width':12,'stroke-linejoin':'round','stroke-linecap':'round'},mt);
+mk('path',{d:`M${CX+12} ${MY-110} L${CX+45} ${MY-95} L${CX+78} ${MY-110}`,fill:'none',stroke:'#000','stroke-width':8,'stroke-linecap':'round','stroke-linejoin':'round'},mt);
+const LO={track:34};
+const lcap=Math.min(150,1840/measureRaiz('ORIENTE ANTIOQUEÑO',Object.assign({cap:100},LO))*100);
+drawRaiz(s,'ORIENTE ANTIOQUEÑO',Object.assign({},LO,{cap:lcap,x:CX,y:MY+70+lcap,color:TERRA,seed:33,align:'center'}));
+const LB=MY+70+lcap;
+// Fecha
+mk('line',{x1:CX-150,y1:LB+75,x2:CX+150,y2:LB+75,stroke:INK,'stroke-width':3,opacity:.55});
+drawRaiz(s,'26 & 27 DICIEMBRE',{x:CX,y:LB+75+60+80,cap:80,color:INK,track:44,seed:51,align:'center'});
+const DB=LB+75+60+80;
+document.getElementById('dias').style.top=(DB+40)+'px';
+// Reserva y firma
+const pf=inkFilter(s,40,INK,{seed:61});
+const cta=mk('g',{filter:`url(#${pf})`});
+const PY=DB+40+50+70;
+const cw=drawRaiz(s,'RESERVA TU LUGAR',{x:CX,y:PY+50+52,cap:52,color:INK,track:56,weight:15,seed:62,align:'center'});
+mk('rect',{x:CX-cw/2-95,y:PY,width:cw+190,height:154,rx:77,fill:'none',stroke:'#000','stroke-width':5},cta);
+drawRaiz(s,'BY COLOREANDO CORAZONES',{x:CX,y:PY+154+60+40,cap:40,color:'#6b5d4c',track:56,weight:15,seed:5,align:'center'});
+window.BOTTOM=PY+154+60+40;
+mk('rect',{width:2160,height:3840,filter:'url(#paper)',opacity:.13,style:'mix-blend-mode:multiply'});
+mk('rect',{width:2160,height:3840,fill:'url(#vig)'});
+</script></body></html>
