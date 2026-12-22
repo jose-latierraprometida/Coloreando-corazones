@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="2160" height="3840"></canvas>
+<script>
+// Escena generada: atardecer sobre un embalse entre montañas (Oriente Antioqueño)
+const W=2160,H=3840,HZ=2380,c=document.getElementById('c'),x=c.getContext('2d');
+let sd=11;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
+const vn=(()=>{const p=[...Array(512)].map(rnd);return t=>{const i=Math.floor(t),f=t-i,u=f*f*(3-2*f);return p[i&511]*(1-u)+p[(i+1)&511]*u;};})();
+const fbm=(t,o=5)=>{let a=0,amp=1,s=0;for(let i=0;i<o;i++){a+=vn(t*Math.pow(2,i)+i*37)*amp;s+=amp;amp*=.5;}return a/s;};
+const sky=document.createElement('canvas');sky.width=W;sky.height=HZ;const k=sky.getContext('2d');
+// Cielo
+let g=k.createLinearGradient(0,0,0,HZ);
+g.addColorStop(0,'#120a07');g.addColorStop(.35,'#2a1710');g.addColorStop(.62,'#5a2f1d');g.addColorStop(.82,'#9B5137');g.addColorStop(.93,'#d08a4e');g.addColorStop(1,'#e9b06c');
+k.fillStyle=g;k.fillRect(0,0,W,HZ);
+const SX=1240,SYn=2190;
+let r=k.createRadialGradient(SX,SYn,0,SX,SYn,1300);r.addColorStop(0,'rgba(255,226,170,.95)');r.addColorStop(.08,'rgba(255,200,130,.75)');r.addColorStop(.3,'rgba(230,140,80,.35)');r.addColorStop(1,'rgba(160,80,50,0)');
+k.fillStyle=r;k.fillRect(0,0,W,HZ);
+// Nubes iluminadas desde abajo
+k.save();
+for(let i=0;i<340;i++){
+ const cx=rnd()*W*1.2-W*.1, cy=1100+Math.pow(rnd(),.7)*1000, rx=90+rnd()*260, ry=40+rnd()*110;
+ const d=Math.hypot(cx-SX,cy-SYn), lit=Math.max(0,1-d/1700);
+ const top=`rgba(${40+lit*60|0},${22+lit*30|0},${16+lit*16|0},${.35+rnd()*.3})`;
+ const bot=`rgba(${190+lit*65|0},${100+lit*100|0},${55+lit*60|0},${.35+lit*.55})`;
+ const gg=k.createLinearGradient(0,cy-ry,0,cy+ry);gg.addColorStop(0,top);gg.addColorStop(.55,top);gg.addColorStop(1,bot);
+ k.filter=`blur(${10+rnd()*22}px)`;k.fillStyle=gg;k.beginPath();k.ellipse(cx,cy,rx,ry,0,0,7);k.fill();
+}
+k.restore();k.filter='none';
+// Montañas (de lejos a cerca)
+const layers=[
+ {base:2230,amp:420,f:1/700,col:['#b0694a','#8a4d38'],haze:.55,peak:[1020,520]},
+ {base:2290,amp:300,f:1/520,col:['#6e3b28','#53301f'],haze:.35,valley:.0},
+ {base:2350,amp:260,f:1/380,col:['#3c2418','#2a1a12'],haze:.18,valley:.9},
+ {base:2390,amp:200,f:1/260,col:['#1d130d','#140d09'],haze:0,valley:1.6}];
+layers.forEach((L,li)=>{
+ const hs=[];
+ k.beginPath();k.moveTo(0,HZ);
+ for(let X=0;X<=W;X+=4){
+  let h=fbm(X*L.f+li*13)*L.amp;
+  if(L.peak){const d=(X-L.peak[0])/620;h+=L.peak[1]*Math.exp(-d*d*2.4)*(.8+.4*fbm(X/90+7));const d2=(X-1520)/380;h+=260*Math.exp(-d2*d2*2);}
+  h+=(fbm(X/55+li*3,4)-.5)*L.amp*.22+(fbm(X/14+li,3)-.5)*14;
+  if(L.valley){const e=Math.abs(X-W/2)/(W/2);h+=Math.pow(e,2.2)*700*L.valley;}
+  hs.push(h);k.lineTo(X,L.base-h);
+ }
+ k.lineTo(W,HZ);k.closePath();
+ const gg=k.createLinearGradient(0,L.base-900,0,HZ);gg.addColorStop(0,L.col[0]);gg.addColorStop(1,L.col[1]);
+ k.fillStyle=gg;k.fill();
+ // modelado por pendiente: caras iluminadas (alpenglow) y caras en sombra, con canaletas
+ if(li<3){k.save();k.clip();
+  const sc=document.createElement('canvas');sc.width=W;sc.height=HZ;const q=sc.getContext('2d');
+  const sm=hs.map((_,i)=>{let a=0,n=0;for(let j=-5;j<=5;j++){const v=hs[i+j];if(v!==undefined){a+=v;n++;}}return a/n;});
+  for(let i=2;i<sm.length-2;i++){const X=i*4,sl=(sm[i+2]-sm[i-2])/16+(hs[i+1]-hs[i-1])/8*.25,top=L.base-hs[i];
+   const lit=Math.max(0,Math.min(1,sl*1.3)), sh=Math.max(0,Math.min(1,-sl*1.3));
+   const depth=(1-li*.3);
+   if(lit>0){const gg=q.createLinearGradient(0,top,0,top+560);gg.addColorStop(0,`rgba(255,196,132,${.5*lit*depth})`);gg.addColorStop(1,'rgba(255,196,132,0)');q.fillStyle=gg;q.fillRect(X-2,top,5,560);}
+   if(sh>0){const gg=q.createLinearGradient(0,top,0,top+700);gg.addColorStop(0,`rgba(28,14,9,${.45*sh*depth})`);gg.addColorStop(1,`rgba(28,14,9,${.2*sh*depth})`);q.fillStyle=gg;q.fillRect(X-2,top,5,700);}
+  }
+  k.filter='blur(7px)';k.drawImage(sc,0,0);k.filter='none';
+  for(let j=0;j<140;j++){const X=rnd()*W,i=Math.min(hs.length-1,X/4|0),top=L.base-hs[i]+rnd()*40,len=120+rnd()*420;
+   k.strokeStyle=`rgba(${rnd()<.5?'25,12,8':'255,200,140'},${.05+rnd()*.08})`;k.lineWidth=2+rnd()*4;k.beginPath();k.moveTo(X,top);
+   let xx=X,yy=top;for(let t=0;t<8;t++){xx+=(rnd()-.5)*18+(X<W/2?-6:6);yy+=len/8;k.lineTo(xx,yy);}k.stroke();}
+  k.restore();}
+ // luz de borde (rim light) en las crestas cercanas al sol
+ if(li<2){k.save();k.clip();let rl=k.createRadialGradient(SX,SYn,0,SX,SYn,900);rl.addColorStop(0,'rgba(255,190,120,.45)');rl.addColorStop(1,'rgba(255,190,120,0)');k.fillStyle=rl;k.fillRect(0,0,W,HZ);k.restore();}
+ // niebla entre capas
+ if(li<3){k.save();k.filter='blur(40px)';let fg=k.createLinearGradient(0,L.base-160,0,L.base+40);fg.addColorStop(0,'rgba(232,170,110,0)');fg.addColorStop(1,`rgba(232,170,110,${.22+L.haze*.3})`);k.fillStyle=fg;k.fillRect(-100,L.base-200,W+200,260);k.restore();}
+});
+x.drawImage(sky,0,0);
+// Lago: reflejo con ondas
+const Lh=H-HZ;
+for(let y=0;y<Lh;y+=2){
+ const sy=HZ-1-y*1.05; if(sy<0)break;
+ const off=Math.sin(y*.05+Math.sin(y*.011)*3)*(1.2+y*.007)+(rnd()-.5)*(2+y*.02);
+ x.drawImage(sky,0,sy,W,2,off,HZ+y,W,2);
+}
+// Oscurecer y teñir el agua hacia abajo
+let wg=x.createLinearGradient(0,HZ,0,H);wg.addColorStop(0,'rgba(20,12,8,.25)');wg.addColorStop(.35,'rgba(18,11,7,.55)');wg.addColorStop(1,'rgba(10,6,4,.92)');
+x.fillStyle=wg;x.fillRect(0,HZ,W,Lh);
+// Destellos del sol en el agua
+x.save();x.globalCompositeOperation='screen';
+for(let i=0;i<900;i++){const yy=HZ+Math.pow(rnd(),1.6)*900, spread=60+(yy-HZ)*.5, xx=SX+(rnd()-.5)*2*spread; const a=Math.max(0,.65-(yy-HZ)/1300);
+ x.fillStyle=`rgba(255,${190+rnd()*50|0},${120+rnd()*60|0},${a*rnd()})`;x.fillRect(xx,yy,8+rnd()*40,2+rnd()*2);}
+x.restore();
+// Línea de orilla y bruma sobre el agua
+x.save();x.filter='blur(30px)';let mg=x.createLinearGradient(0,HZ-80,0,HZ+120);mg.addColorStop(0,'rgba(230,160,100,0)');mg.addColorStop(.5,'rgba(230,160,100,.35)');mg.addColorStop(1,'rgba(230,160,100,0)');x.fillStyle=mg;x.fillRect(-100,HZ-80,W+200,200);x.restore();
+// Orillas oscuras en primer plano
+x.fillStyle='#0b0705';
+x.beginPath();x.moveTo(0,H);for(let X=0;X<=900;X+=6){x.lineTo(X,3350+fbm(X/180+50)*160+Math.pow(X/900,2)*420);}x.lineTo(900,H);x.closePath();x.fill();
+x.beginPath();x.moveTo(W,H);for(let X=W;X>=1350;X-=6){x.lineTo(X,3300+fbm(X/170+90)*180+Math.pow((W-X)/810,2)*480);}x.lineTo(1350,H);x.closePath();x.fill();
+// Follaje desenfocado en primer plano (bokeh cálido)
+x.save();x.filter='blur(70px)';
+for(let i=0;i<0;i++){x.fillStyle=`rgba(${170+rnd()*60|0},${110+rnd()*50|0},${40+rnd()*30|0},${.12+rnd()*.14})`;x.beginPath();x.ellipse(-120+rnd()*240,1400+rnd()*1800,80+rnd()*180,120+rnd()*260,rnd(),0,7);x.fill();}
+x.restore();
+window.done=true;
+</script></body></html>

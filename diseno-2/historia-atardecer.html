@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:2160px;height:3840px;overflow:hidden;background:#140d09;font-family:'Google Sans',sans-serif;color:#F6D9A8}
+.bg{position:absolute;inset:0;width:2160px;height:3840px}
+svg{position:absolute;inset:0}
+.glow{filter:drop-shadow(0 0 6px rgba(255,196,128,.35)) drop-shadow(0 0 40px rgba(233,140,70,.35))}
+.t{position:absolute;text-shadow:0 0 18px rgba(255,190,120,.35)}
+.row{position:absolute;left:260px;right:260px;display:flex;justify-content:space-between;align-items:center;font-size:40px;letter-spacing:.14em;text-transform:uppercase}
+.row .dot{width:9px;height:9px;border-radius:50%;background:#F6D9A8;opacity:.8}
+.del{left:0;width:2160px;text-align:center;font-size:120px;letter-spacing:-.01em;top:860px;line-height:1}
+.labels{left:0;width:2160px;text-align:center;top:1300px;font-size:36px;letter-spacing:.22em;text-transform:uppercase;opacity:.9}
+.pill{position:absolute;left:600px;width:1360px;top:2470px;height:240px;border:3px solid rgba(246,217,168,.85);border-radius:125px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;font-size:44px;line-height:1.45;padding:0 90px;box-shadow:0 0 30px rgba(255,180,110,.25),inset 0 0 30px rgba(255,180,110,.12)}
+.bot{position:absolute;left:200px;right:200px;top:3200px;display:flex;justify-content:space-between;font-size:38px;letter-spacing:.16em;text-transform:uppercase}
+.bot b{font-weight:500}
+</style></head><body>
+<img class="bg" src="escena-atardecer.png">
+<div class="row" style="top:560px"><span>Retiro</span><span class="dot"></span><span>Oriente Antioqueño</span><span class="dot"></span><span>2026</span></div>
+<div class="t del">sanación del</div>
+<svg id="s" class="glow" width="2160" height="3840"></svg>
+<div class="pill t">Un encuentro para volver a mirarte con ternura<br>y abrazar al niño que fuiste.</div>
+<div class="bot t"><span>Sábado y domingo</span><span>by <b>Coloreando Corazones</b></span></div>
+<script src="../tipografia/lettering.js"></script>
+<script>
+const s=document.getElementById('s'),NS='http://www.w3.org/2000/svg',CR='#F6D9A8',CX=1080;
+const mk=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||s).appendChild(e);return e;};
+// Título en Raíz
+const o={track:40};
+const cap=Math.min(190,1760/measureRaiz('NIÑO INTERIOR',Object.assign({cap:100},o))*100);
+drawRaiz(s,'NIÑO INTERIOR',Object.assign({},o,{cap,x:CX,y:1060+cap,color:CR,seed:71,align:'center'}));
+window.CAP=cap;
+// Sol de la marca a la izquierda de la frase (en lugar del asterisco)
+const sf=inkFilter(s,110,CR,{seed:17}); const sun=mk('g',{filter:`url(#${sf})`});
+const SX=420,SY=2590;
+mk('circle',{cx:SX,cy:SY,r:40,fill:'none',stroke:'#000','stroke-width':12},sun);
+for(let i=0;i<16;i++){const a=i/16*Math.PI*2,r1=66,r2=r1+(i%2?20:36);mk('line',{x1:SX+Math.cos(a)*r1,y1:SY+Math.sin(a)*r1,x2:SX+Math.cos(a)*r2,y2:SY+Math.sin(a)*r2,stroke:'#000','stroke-width':8,'stroke-linecap':'round'},sun);}
+// Fecha
+const D='26 & 27';
+const dw=drawRaiz(s,D,{x:CX,y:2920,cap:170,color:'#F2B27A',track:40,seed:51,align:'center'});
+drawRaiz(s,'DICIEMBRE',{x:CX,y:3025,cap:48,color:CR,track:80,weight:15,seed:52,align:'center'});
+// flecha fina antes de la fecha
+const ax=CX-dw/2-90; mk('path',{d:`M${ax-130} 2835 H${ax} M${ax-34} 2810 L${ax} 2835 L${ax-34} 2860`,fill:'none',stroke:CR,'stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'});
+</script></body></html>
