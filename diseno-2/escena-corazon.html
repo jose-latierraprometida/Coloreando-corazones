@@ -2,7 +2,7 @@
 <canvas id="c" width="2160" height="3840"></canvas>
 <script>
 // Escena: dos cumbres forman los lóbulos de un corazón; el lago y sus orillas cierran la punta.
-const W=2160,H=3840,HZ=2060,CX=1080,S=38,c=document.getElementById('c'),x=c.getContext('2d');
+const W=2160,H=3840,HZ=1700,CX=1080,S=47,c=document.getElementById('c'),x=c.getContext('2d');
 let sd=11;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
 const vn=(()=>{const p=[...Array(512)].map(rnd);return t=>{const i=Math.floor(t),f=t-i,u=f*f*(3-2*f);return p[i&511]*(1-u)+p[(i+1)&511]*u;};})();
 const fbm=(t,o=5)=>{let a=0,amp=1,s=0;for(let i=0;i<o;i++){a+=vn(t*Math.pow(2,i)+i*37)*amp;s+=amp;amp*=.5;}return a/s;};
@@ -21,7 +21,7 @@ const SX=CX,SY=HZ-150;
 let r=k.createRadialGradient(SX,SY,0,SX,SY,1200);r.addColorStop(0,'rgba(255,226,170,.95)');r.addColorStop(.07,'rgba(255,200,130,.7)');r.addColorStop(.3,'rgba(230,140,80,.32)');r.addColorStop(1,'rgba(160,80,50,0)');
 k.fillStyle=r;k.fillRect(0,0,W,HZ);
 for(let i=0;i<300;i++){
- const cx=rnd()*W*1.2-W*.1, cy=1380+Math.pow(rnd(),.7)*560, rx=90+rnd()*260, ry=34+rnd()*90;
+ const cx=rnd()*W*1.2-W*.1, cy=1080+Math.pow(rnd(),.7)*560, rx=90+rnd()*260, ry=34+rnd()*90;
  const d=Math.hypot(cx-SX,cy-SY), lit=Math.max(0,1-d/1500);
  const tp=`rgba(${36+lit*60|0},${20+lit*30|0},${14+lit*16|0},${.35+rnd()*.3})`;
  const bt=`rgba(${190+lit*65|0},${100+lit*100|0},${55+lit*60|0},${.3+lit*.55})`;
@@ -61,7 +61,7 @@ k.restore();
 // bruma al pie de las montañas
 k.save();k.filter='blur(36px)';let fg=k.createLinearGradient(0,HZ-180,0,HZ);fg.addColorStop(0,'rgba(232,170,110,0)');fg.addColorStop(1,'rgba(232,170,110,.45)');k.fillStyle=fg;k.fillRect(-100,HZ-220,W+200,260);k.restore();
 // Laderas oscuras a los lados (enmarcan sin tocar el corazón)
-[[0,1],[W,-1]].forEach(([x0,dir],n)=>{k.beginPath();k.moveTo(x0,HZ);
+[].forEach(([x0,dir],n)=>{k.beginPath();k.moveTo(x0,HZ);
  for(let d=0;d<=520;d+=4){const X=x0+dir*d;k.lineTo(X,HZ-((520-d)/520)**1.5*760-fbm(d/120+n*9)*90+ (d>480?(d-480)*1.2:0));}
  k.lineTo(x0+dir*560,HZ);k.closePath();k.fillStyle='#1a110c';k.fill();});
 x.drawImage(sky,0,0);
