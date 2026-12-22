@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;width:2160px;height:3840px;overflow:hidden;background:#EDE7D6;color:#2B2420;font-family:'Google Sans',sans-serif}
 svg{position:absolute;inset:0}
@@ -18,7 +18,7 @@ svg{position:absolute;inset:0}
 </svg>
 <div class="copy">Un encuentro para volver a mirarte con ternura<br>y abrazar al niño que fuiste.</div>
 <div class="small" id="dias">Sábado o domingo</div>
-<div class="small" id="unDia" style="font-size:60px;letter-spacing:.02em;text-transform:none;font-style:italic;color:#9B5137">Retiro de un día · elige tu fecha</div>
+<div class="small" id="unDia" style="font-size:80px;font-weight:500;letter-spacing:.01em;text-transform:none;color:#8a4530">Retiro de un día · elige tu fecha</div>
 <script src="../tipografia/lettering.js"></script>
 <script>
 const s=document.getElementById('s'),NS='http://www.w3.org/2000/svg',INK='#2B2420',TERRA='#9B5137',CX=1080;
@@ -72,7 +72,7 @@ document.getElementById('unDia').style.top=(DB+40+100)+'px';
 // Reserva y firma
 const pf=inkFilter(s,40,INK,{seed:61});
 const cta=mk('g',{filter:`url(#${pf})`});
-const PY=DB+40+100+80+90;
+const PY=DB+40+100+100+90;
 const cw=drawRaiz(s,'RESERVA TU LUGAR',{x:CX,y:PY+48+60,cap:60,color:INK,track:52,weight:15,seed:62,align:'center'});
 mk('rect',{x:CX-cw/2-95,y:PY,width:cw+190,height:156,rx:78,fill:'none',stroke:'#000','stroke-width':5},cta);
 drawRaiz(s,'BY COLOREANDO CORAZONES',{x:CX,y:PY+156+80+50,cap:50,color:'#6b5d4c',track:56,weight:15,seed:5,align:'center'});
