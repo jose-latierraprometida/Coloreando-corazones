@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:2160px;height:3840px;overflow:hidden;background:#140d09;font-family:'Google Sans',sans-serif;color:#F6D9A8}
+.bg{position:absolute;inset:0;width:2160px;height:3840px}
+svg{position:absolute;inset:0}
+.glow{filter:drop-shadow(0 0 5px rgba(255,196,128,.3)) drop-shadow(0 0 34px rgba(233,140,70,.3))}
+.c{position:absolute;left:0;width:2160px;text-align:center;text-shadow:0 0 16px rgba(255,190,120,.3)}
+.row{font-size:42px;letter-spacing:.2em;text-transform:uppercase}
+.row i{font-style:normal;opacity:.7;padding:0 .7em}
+.del{font-size:120px;letter-spacing:-.01em;line-height:1;top:700px}
+.pill{position:absolute;left:330px;width:1500px;top:2960px;height:220px;border:3px solid rgba(246,217,168,.85);border-radius:110px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;font-size:48px;line-height:1.45;box-shadow:0 0 28px rgba(255,180,110,.2),inset 0 0 28px rgba(255,180,110,.1);text-shadow:0 0 16px rgba(255,190,120,.3)}
+</style></head><body>
+<img class="bg" src="escena-corazon.png">
+<div class="c row" style="top:520px">Retiro<i>•</i>Oriente Antioqueño<i>•</i>2026</div>
+<div class="c del">sanación del</div>
+<svg id="s" class="glow" width="2160" height="3840"></svg>
+<div class="pill">Un encuentro para volver a mirarte con ternura<br>y abrazar al niño que fuiste.</div>
+<div class="c row" style="top:3250px">Sábado y domingo<i>•</i>by <b style="font-weight:500">Coloreando Corazones</b></div>
+<script src="../tipografia/lettering.js"></script>
+<script>
+const s=document.getElementById('s'),NS='http://www.w3.org/2000/svg',CR='#F6D9A8',CX=1080;
+const mk=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||s).appendChild(e);return e;};
+const o={track:40};
+const cap=Math.min(170,1700/measureRaiz('NIÑO INTERIOR',Object.assign({cap:100},o))*100);
+drawRaiz(s,'NIÑO INTERIOR',Object.assign({},o,{cap,x:CX,y:860+cap,color:CR,seed:71,align:'center'}));
+drawRaiz(s,'26 & 27',{x:CX,y:1300,cap:130,color:'#F2B27A',track:40,seed:51,align:'center'});
+drawRaiz(s,'DICIEMBRE',{x:CX,y:1400,cap:46,color:CR,track:80,weight:15,seed:52,align:'center'});
+// sol de la marca poniéndose en la hendidura del corazón
+const sf=inkFilter(s,110,'#FFE2B0',{seed:17}); const sun=mk('g',{filter:`url(#${sf})`});
+const SX=CX,SY=1900;
+mk('circle',{cx:SX,cy:SY,r:34,fill:'none',stroke:'#000','stroke-width':11},sun);
+for(let i=0;i<16;i++){const a=i/16*Math.PI*2,r1=58,r2=r1+(i%2?18:32);mk('line',{x1:SX+Math.cos(a)*r1,y1:SY+Math.sin(a)*r1,x2:SX+Math.cos(a)*r2,y2:SY+Math.sin(a)*r2,stroke:'#000','stroke-width':7,'stroke-linecap':'round'},sun);}
+</script></body></html>

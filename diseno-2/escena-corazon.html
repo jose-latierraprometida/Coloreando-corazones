@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="2160" height="3840"></canvas>
+<script>
+// Escena: dos cumbres forman los lóbulos de un corazón; el lago y sus orillas cierran la punta.
+const W=2160,H=3840,HZ=2060,CX=1080,S=38,c=document.getElementById('c'),x=c.getContext('2d');
+let sd=11;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
+const vn=(()=>{const p=[...Array(512)].map(rnd);return t=>{const i=Math.floor(t),f=t-i,u=f*f*(3-2*f);return p[i&511]*(1-u)+p[(i+1)&511]*u;};})();
+const fbm=(t,o=5)=>{let a=0,amp=1,s=0;for(let i=0;i<o;i++){a+=vn(t*Math.pow(2,i)+i*37)*amp;s+=amp;amp*=.5;}return a/s;};
+// Contorno del corazón: hTop[X] (lóbulos) y hBot[X] (punta), con la línea más ancha sobre el horizonte
+const hTop=new Float32Array(W).fill(1e9),hBot=new Float32Array(W).fill(-1e9);
+for(let i=0;i<=40000;i++){const t=i/40000*Math.PI*2,hx=16*Math.pow(Math.sin(t),3),hy=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+ const X=Math.round(CX+hx*S),Y=HZ-(hy-4)*S; if(X<0||X>=W)continue; hTop[X]=Math.min(hTop[X],Y); hBot[X]=Math.max(hBot[X],Y);}
+const inH=X=>hTop[X]<1e8;
+window.HEART={top:Math.min(...hTop),notch:hTop[CX],point:Math.max(...hBot.filter(v=>v>-1e8)),left:CX-16*S,right:CX+16*S,HZ};
+// ---------- cielo ----------
+const sky=document.createElement('canvas');sky.width=W;sky.height=HZ;const k=sky.getContext('2d');
+let g=k.createLinearGradient(0,0,0,HZ);
+g.addColorStop(0,'#0f0806');g.addColorStop(.4,'#21120c');g.addColorStop(.66,'#4e2919');g.addColorStop(.84,'#8e4a32');g.addColorStop(.95,'#c98048');g.addColorStop(1,'#e2a465');
+k.fillStyle=g;k.fillRect(0,0,W,HZ);
+const SX=CX,SY=HZ-150;
+let r=k.createRadialGradient(SX,SY,0,SX,SY,1200);r.addColorStop(0,'rgba(255,226,170,.95)');r.addColorStop(.07,'rgba(255,200,130,.7)');r.addColorStop(.3,'rgba(230,140,80,.32)');r.addColorStop(1,'rgba(160,80,50,0)');
+k.fillStyle=r;k.fillRect(0,0,W,HZ);
+for(let i=0;i<300;i++){
+ const cx=rnd()*W*1.2-W*.1, cy=1380+Math.pow(rnd(),.7)*560, rx=90+rnd()*260, ry=34+rnd()*90;
+ const d=Math.hypot(cx-SX,cy-SY), lit=Math.max(0,1-d/1500);
+ const tp=`rgba(${36+lit*60|0},${20+lit*30|0},${14+lit*16|0},${.35+rnd()*.3})`;
+ const bt=`rgba(${190+lit*65|0},${100+lit*100|0},${55+lit*60|0},${.3+lit*.55})`;
+ const gg=k.createLinearGradient(0,cy-ry,0,cy+ry);gg.addColorStop(0,tp);gg.addColorStop(.55,tp);gg.addColorStop(1,bt);
+ k.filter=`blur(${10+rnd()*22}px)`;k.fillStyle=gg;k.beginPath();k.ellipse(cx,cy,rx,ry,0,0,7);k.fill();
+}
+k.filter='none';
+// cordillera lejana muy baja y difusa (da profundidad sin romper el corazón)
+k.save();k.globalAlpha=.55;k.beginPath();k.moveTo(0,HZ);
+for(let X=0;X<=W;X+=4){k.lineTo(X,HZ-30-fbm(X/300+3)*70);}k.lineTo(W,HZ);k.closePath();k.fillStyle='#a15c40';k.fill();k.restore();
+// Montañas-corazón: lóbulos con borde rocoso
+const hs=[];k.beginPath();k.moveTo(CX-16*S-40,HZ);
+for(let X=CX-16*S-40;X<=CX+16*S+40;X+=3){
+ const Xi=Math.max(0,Math.min(W-1,X|0));
+ let y=inH(Xi)?hTop[Xi]:HZ; y=Math.min(y,HZ);
+ const rough=(fbm(X/38+5,4)-.5)*70+Math.abs(fbm(X/16+2,3)-.5)*-60+(fbm(X/6,3)-.5)*14;
+ const yy=y<HZ-6?y+rough*Math.min(1,(HZ-y)/80):HZ;
+ hs.push([X,yy]);k.lineTo(X,yy);
+}
+k.lineTo(CX+16*S+40,HZ);k.closePath();
+let mg=k.createLinearGradient(0,window.HEART.top,0,HZ);mg.addColorStop(0,'#b0663f');mg.addColorStop(.5,'#7a3f2b');mg.addColorStop(1,'#4a281b');
+k.fillStyle=mg;k.fill();
+// modelado por pendiente (caras iluminadas / sombra) + canaletas
+k.save();k.clip();
+const sc=document.createElement('canvas');sc.width=W;sc.height=HZ;const q=sc.getContext('2d');
+for(let i=6;i<hs.length-6;i++){const [X,y]=hs[i],sl=(hs[i+6][1]-hs[i-6][1])/36;
+ const lit=Math.max(0,Math.min(1,-sl*1.1)),sh=Math.max(0,Math.min(1,sl*1.1));
+ if(lit>0){const gg=q.createLinearGradient(0,y,0,y+420);gg.addColorStop(0,`rgba(255,200,140,${.5*lit})`);gg.addColorStop(1,'rgba(255,200,140,0)');q.fillStyle=gg;q.fillRect(X-2,y,4,420);}
+ if(sh>0){const gg=q.createLinearGradient(0,y,0,HZ);gg.addColorStop(0,`rgba(30,15,10,${.5*sh})`);gg.addColorStop(1,`rgba(30,15,10,${.25*sh})`);q.fillStyle=gg;q.fillRect(X-2,y,4,HZ-y);}
+}
+k.filter='blur(8px)';k.drawImage(sc,0,0);k.filter='none';
+for(let j=0;j<160;j++){const X=CX-16*S+rnd()*32*S,i=Math.max(0,Math.min(hs.length-1,(X-(CX-16*S-40))/3|0)),y0=hs[i][1]+rnd()*30,len=80+rnd()*300;
+ k.strokeStyle=`rgba(${rnd()<.55?'28,13,8':'255,205,150'},${.06+rnd()*.08})`;k.lineWidth=2+rnd()*4;k.beginPath();k.moveTo(X,y0);
+ let xx=X,yy=y0;for(let t=0;t<8;t++){xx+=(rnd()-.5)*14+(X<CX?-5:5);yy+=len/8;k.lineTo(xx,yy);}k.stroke();}
+let rl=k.createRadialGradient(SX,SY,0,SX,SY,700);rl.addColorStop(0,'rgba(255,200,130,.5)');rl.addColorStop(1,'rgba(255,200,130,0)');k.fillStyle=rl;k.fillRect(0,0,W,HZ);
+k.restore();
+// bruma al pie de las montañas
+k.save();k.filter='blur(36px)';let fg=k.createLinearGradient(0,HZ-180,0,HZ);fg.addColorStop(0,'rgba(232,170,110,0)');fg.addColorStop(1,'rgba(232,170,110,.45)');k.fillStyle=fg;k.fillRect(-100,HZ-220,W+200,260);k.restore();
+// Laderas oscuras a los lados (enmarcan sin tocar el corazón)
+[[0,1],[W,-1]].forEach(([x0,dir],n)=>{k.beginPath();k.moveTo(x0,HZ);
+ for(let d=0;d<=520;d+=4){const X=x0+dir*d;k.lineTo(X,HZ-((520-d)/520)**1.5*760-fbm(d/120+n*9)*90+ (d>480?(d-480)*1.2:0));}
+ k.lineTo(x0+dir*560,HZ);k.closePath();k.fillStyle='#1a110c';k.fill();});
+x.drawImage(sky,0,0);
+// ---------- lago ----------
+const Lh=H-HZ;
+for(let y=0;y<Lh;y+=2){const sy=HZ-1-y*1.0;if(sy<0)break;
+ const off=Math.sin(y*.05+Math.sin(y*.011)*3)*(1.2+y*.006)+(rnd()-.5)*(2+y*.015);
+ x.drawImage(sky,0,sy,W,2,off,HZ+y,W,2);}
+let wg=x.createLinearGradient(0,HZ,0,H);wg.addColorStop(0,'rgba(20,12,8,.18)');wg.addColorStop(.3,'rgba(18,11,7,.4)');wg.addColorStop(1,'rgba(10,6,4,.85)');
+x.fillStyle=wg;x.fillRect(0,HZ,W,Lh);
+// mitad inferior del corazón: agua encendida por el sol
+const heartLow=new Path2D();heartLow.moveTo(CX-16*S,HZ);
+for(let X=CX-16*S;X<=CX+16*S;X++){if(hBot[X]>-1e8)heartLow.lineTo(X,Math.max(HZ,hBot[X]));}heartLow.lineTo(CX+16*S,HZ);heartLow.closePath();
+x.save();x.clip(heartLow);x.globalCompositeOperation='screen';
+let hg=x.createLinearGradient(0,HZ,0,window.HEART.point);hg.addColorStop(0,'rgba(240,160,95,.38)');hg.addColorStop(.6,'rgba(170,90,55,.22)');hg.addColorStop(1,'rgba(120,60,35,.15)');
+x.fillStyle=hg;x.fillRect(0,HZ,W,Lh);
+for(let i=0;i<1500;i++){const yy=HZ+Math.pow(rnd(),1.3)*(window.HEART.point-HZ),sp=40+(yy-HZ)*.18,xx=SX+(rnd()-.5)*2*sp;const a=Math.max(0,.75-(yy-HZ)/1400);
+ x.fillStyle=`rgba(255,${190+rnd()*50|0},${120+rnd()*60|0},${a*rnd()})`;x.fillRect(xx-10,yy,8+rnd()*36,2+rnd()*2);}
+x.restore();
+// orillas oscuras fuera del corazón, con borde irregular
+const shore=new Path2D();shore.rect(0,HZ,W,Lh);
+const edge=new Path2D();let first=true;
+for(let X=CX-16*S;X<=CX+16*S;X+=3){if(hBot[X]<=-1e8)continue;const y=Math.max(HZ,hBot[X])+(fbm(X/40+20,4)-.5)*22*Math.min(1,(hBot[X]-HZ)/60);if(first){edge.moveTo(X,HZ);first=false;}edge.lineTo(X,y);}
+edge.lineTo(CX+16*S,HZ);edge.closePath();
+x.save();x.beginPath();x.rect(0,HZ+4,W,Lh);x.clip();
+const land=new Path2D();land.addPath(shore);land.addPath(edge);
+x.fillStyle='#0d0806';x.fill(land,'evenodd');
+// textura de la orilla
+for(let i=0;i<5000;i++){x.fillStyle=`rgba(${rnd()<.5?'60,38,24':'0,0,0'},${rnd()*.25})`;x.fillRect(rnd()*W,HZ+rnd()*Lh,2+rnd()*6,2+rnd()*3);}
+x.restore();
+// línea de agua brillante en el borde del corazón
+x.save();x.filter='blur(4px)';x.strokeStyle='rgba(255,190,120,.5)';x.lineWidth=5;x.stroke(edge);x.filter='blur(18px)';x.strokeStyle='rgba(240,150,90,.35)';x.lineWidth=16;x.stroke(edge);x.restore();
+// tapa la línea superior del borde (en el horizonte)
+x.save();x.filter='blur(24px)';let mg2=x.createLinearGradient(0,HZ-60,0,HZ+80);mg2.addColorStop(0,'rgba(230,160,100,0)');mg2.addColorStop(.5,'rgba(230,160,100,.4)');mg2.addColorStop(1,'rgba(230,160,100,0)');x.fillStyle=mg2;x.fillRect(-100,HZ-60,W+200,140);x.restore();
+window.done=true;
+</script></body></html>
