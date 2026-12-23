@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Retiro sanación del niño interior</title>
-<meta name="claude:search" content="Landing page del retiro de sanación del niño interior de Coloreando Corazones en el Oriente Antioqueño. Tiene video de presentación, un test corto, lo que se vive en el día, fechas de un solo día, testimonios, inversión, formulario de reserva por WhatsApp y preguntas frecuentes. El fondo es un cielo animado que pasa de la noche estrellada al amanecer con aves y sol a medida que se baja.">
+<meta name="claude:search" content="Landing page del retiro de sanación del niño interior de Coloreando Corazones en el Oriente Antioqueño, de un solo día. Tiene video de presentación, un test de 4 preguntas que da un resultado y lleva a reservar o a WhatsApp, para quién es, qué se vive, fechas con cupos, la facilitadora, testimonios, tres niveles de reserva con pago, política de cupo protegido y preguntas frecuentes. El fondo es un cielo animado que pasa de la noche estrellada al amanecer">
 <meta name="description" content="Retiro de un día para sanar a tu niño interior, entre montañas del Oriente Antioqueño. Sábado 26 o domingo 27 de diciembre. Coloreando Corazones.">
 <meta property="og:title" content="Retiro Sanación del Niño Interior · Coloreando Corazones">
 <meta property="og:description" content="Un día para volver a mirarte con ternura. Oriente Antioqueño · 26 o 27 de diciembre.">
@@ -150,6 +150,53 @@ details p{padding-bottom:26px;max-width:720px;color:var(--muted)}
 footer{text-align:center;padding:50px 0 60px;font-size:18px;color:var(--muted)}
 @media(max-width:760px){.nav .rz{font-size:15px}.nav a{font-size:17px}.guide,.res-box{grid-template-columns:1fr;gap:44px}.slot{max-width:340px;margin:0 auto;width:100%}.arch{padding:90px 20px 56px}.arch::after{left:-14px;right:-14px}.vcap span+span{display:none}.play{width:88px;height:88px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.play,.dots i{transition:none}}
+
+.vtxt{font-size:21px;max-width:720px;margin:34px auto 0;text-align:center;opacity:.9}
+.ctas{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:34px}
+.alink{font-size:19px;opacity:.85}
+.opts{display:grid;gap:12px;max-width:640px;margin:34px auto 0}
+.op{min-height:62px;padding:14px 24px;border-radius:18px;border:1.5px solid rgba(246,217,168,.55);background:rgba(11,7,5,.25);color:inherit;font-size:19px;text-align:left;line-height:1.4;cursor:pointer;transition:background .25s,color .25s}
+.op:hover{background:var(--sand);color:#120b08}
+.lf{display:grid;gap:18px;max-width:560px;margin:30px auto 0;text-align:left}
+.lf input[type=text],.lf input[type=tel]{min-height:58px;border:1.5px solid rgba(246,217,168,.55);border-radius:12px;background:rgba(11,7,5,.35);padding:0 18px;font-size:19px;color:var(--sand)}
+.chk{display:flex!important;grid-template-columns:none;gap:12px;font-weight:400;font-size:17px;line-height:1.5;opacity:.9}
+.chk input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:#F2B27A}
+#lmsg{font-size:18px;min-height:1.5em}
+.ractions{display:flex;flex-direction:column;align-items:center;gap:10px}
+.si{list-style:none;padding:0;margin:56px auto 0;max-width:760px;display:grid;gap:0}
+.si li{font-size:clamp(21px,2.3vw,25px);padding:22px 0 22px 44px;border-top:1px solid rgba(246,217,168,.22);position:relative}
+.si li::before{content:'';position:absolute;left:6px;top:36px;width:16px;height:16px;border-radius:50%;border:1.5px solid #F2B27A}
+.ab{display:grid;gap:18px;max-width:880px;margin:56px auto 0}
+.abr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:center;padding:22px 0;border-top:1px solid rgba(246,217,168,.22)}
+.abr .a{opacity:.6;text-align:right;font-size:21px}.abr span{color:#F2B27A;font-size:26px}.abr .b{font-size:22px;color:#FFF3DC}
+.incx{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;margin-top:50px;padding-top:40px;border-top:1px solid rgba(246,217,168,.22)}
+.incx h3{font-size:22px;font-weight:500;margin-bottom:10px;color:#F2B27A}.incx ul{margin:0;padding-left:22px}
+.cupo{margin-top:10px;font-size:19px;color:#FFF3DC}
+.cred{margin:20px 0 0;padding-left:22px;color:var(--muted)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;max-width:760px;margin:40px auto 0}
+.pick legend,.pickl{font-size:21px;font-weight:500;margin-bottom:12px;text-align:center;width:100%}
+.pickl{margin-top:50px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;margin-top:18px}
+.tier{border:1.5px solid var(--ink);border-radius:24px;padding:38px 30px;display:flex;flex-direction:column;background:rgba(246,241,228,.6)}
+.tier.mid{background:var(--ink);color:var(--cream)}
+.tier.mid .btn.solid{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.tn{font-size:26px;font-weight:500}.tp{opacity:.75;margin-bottom:10px}
+.tier .amt{font-size:clamp(36px,4vw,48px);margin:6px 0 14px}.tier.mid .amt{color:#F2B27A}
+.tier ul{padding-left:22px;margin:0 0 28px;flex:1}.tier li{padding:4px 0}
+.paym{text-align:center;margin-top:30px;color:var(--muted)}
+#pmsg{font-size:19px;min-height:1.6em;margin-top:14px;color:var(--terra)}
+.prot{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;max-width:860px;margin:0 auto;border:1.5px solid var(--ink);border-radius:24px;padding:34px 36px}
+.prot .sun{width:80px;height:80px;margin:0}.prot h3{font-size:26px;font-weight:500;margin-bottom:8px}
+.legal{max-width:740px;margin:40px auto 0;text-align:center;font-size:17px;color:var(--muted)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:12px;justify-content:center;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(18,11,8,.92);color:var(--sand);transform:translateY(110%);transition:transform .4s}
+.dock.on{transform:none}
+.dock .btn{min-height:54px;flex:1;max-width:360px}
+.wa{width:56px;height:56px;border-radius:50%;border:0;background:#F2B27A;color:#120b08;display:grid;place-items:center;cursor:pointer;flex:none}.wa svg{width:28px;fill:currentColor}
+.toast{position:fixed;left:50%;bottom:100px;translate:-50% 0;z-index:30;background:var(--sand);color:#120b08;padding:14px 22px;border-radius:14px;font-size:18px;max-width:min(90vw,520px);opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.on{opacity:1}
+footer{padding-bottom:120px}
+@media(max-width:760px){.abr{grid-template-columns:1fr;gap:6px;text-align:left}.abr .a{text-align:left}.abr span{transform:rotate(90deg);width:max-content}.prot{grid-template-columns:1fr;text-align:center}.prot .sun{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.dock,.toast,.op{transition:none}}
 </style>
 </head>
 <body>
@@ -163,27 +210,47 @@ footer{text-align:center;padding:50px 0 60px;font-size:18px;color:var(--muted)}
 <nav class="wrap nav"><span class="rz" data-t="COLOREANDO CORAZONES" data-tr="40" role="img" aria-label="Coloreando Corazones"></span><a href="#reserva">Reservar</a></nav>
 <div class="wrap htxt c">
 <span class="rz c eyeb" data-t="RETIRO" data-tr="80" role="img" aria-label="Retiro"></span>
-<h1 class="rz c h1 glow" data-t="SANACIÓN|DEL NIÑO|INTERIOR" data-grad data-tr="42" aria-label="Sanación del niño interior"></h1>
-<p class="lead">Un encuentro para volver a mirarte con ternura y abrazar al niño que fuiste.</p>
-<div class="facts"><span class="pe">Oriente Antioqueño</span><i>·</i><span class="pe">Sábado 26 o domingo 27 de diciembre</span><i>·</i><span class="dim">Retiro de un día</span></div>
+<h1 class="rz c h1 glow" data-t="SANACIÓN|DEL NIÑO|INTERIOR" data-grad data-tr="42" aria-label="Retiro sanación del niño interior"></h1>
+<p class="lead">Para la mujer que cuida de todos… menos de la niña que fue.</p>
+<div class="facts"><span class="pe">Oriente Antioqueño</span><i>·</i><span class="pe">Sábado 26 o domingo 27 de diciembre</span><i>·</i><span class="dim">Retiro de un día</span><i>·</i><span class="dim" id="grupo"></span></div>
 </div>
-<div class="wrap" style="padding-bottom:120px">
+<div class="wrap" style="padding-bottom:110px">
 <div class="vbox"><div class="vsl" id="vsl"><img src="img/atardecer-16x9.jpg" alt="Montañas en forma de corazón al atardecer"><button class="play" id="play" aria-label="Reproducir video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></button><p class="vmsg" id="vmsg" role="status">Aquí se reproducirá el video de presentación.</p></div>
 <div class="vcap"><span>Mira este video antes de reservar</span><span>Video de presentación</span></div></div>
+<p class="vtxt">Un día entre montañas para escuchar a la niña que fuiste, entender de dónde vienen tus patrones y volver a tratarte con ternura.</p>
+<div class="ctas"><a class="btn solid" href="#test">Descubre en qué momento estás · 1 min</a><a class="alink" href="#reserva">¿Ya lo decidiste? Reserva aquí</a></div>
 </div>
 </header>
 
 <section id="test" class="c"><div class="wrap">
 <p class="kick">Antes de reservar</p>
-<h2 class="rz c ttl glow" data-t="ESTE RETIRO|ES PARA TI" data-grad data-tr="30" aria-label="¿Este retiro es para ti?"></h2>
-<p class="sub">Cuatro preguntas. Menos de un minuto. Responde con el corazón.</p>
+<h2 class="rz c ttl glow" data-t="EN QUÉ MOMENTO|ESTÁS" data-grad data-tr="30" aria-label="¿En qué momento estás?"></h2>
+<p class="sub">Cuatro preguntas, menos de un minuto. No hay respuestas buenas ni malas.</p>
 <div class="quiz" id="quiz" aria-live="polite"></div>
+</div></section>
+
+<section id="paraTi"><div class="wrap">
+<p class="kick c">Para quién es</p>
+<h2 class="rz c ttl glow" data-t="ESTE DÍA|ES PARA TI SI" data-grad data-tr="30" aria-label="Este día es para ti si…"></h2>
+<ul class="si" id="si"></ul>
+<p class="c sub" style="margin-top:44px">Si te reconociste en alguna, quizá sea momento de dejar de postergarte.</p>
+<p class="c" style="margin-top:34px"><a class="btn" href="#reserva">Reservo mi lugar</a></p>
+</div></section>
+
+<section id="despues"><div class="wrap">
+<p class="kick c">Al salir</p>
+<h2 class="rz c ttl glow" data-t="CÓMO PODRÍAS|SENTIRTE" data-grad data-tr="30" aria-label="Cómo podrías sentirte al salir"></h2>
+<div class="ab" id="ab"></div>
+<p class="note c" style="margin-top:30px">Cada proceso es único: no prometemos resultados, abrimos un espacio para que empiecen a suceder.</p>
 </div></section>
 
 <section id="vivir"><div class="wrap">
 <p class="kick c">El día</p>
-<h2 class="rz c ttl glow" data-t="LO QUE VIVIRÁS" data-grad data-tr="30" aria-label="Lo que vivirás"></h2>
+<h2 class="rz c ttl glow" data-t="QUÉ VAS A VIVIR" data-grad data-tr="30" aria-label="Qué vas a vivir"></h2>
 <ul class="viv" id="viv"></ul>
+<p class="note c" style="margin-top:30px" id="agendaNota"></p>
+<div class="incx" id="incx"></div>
+<p class="c" style="margin-top:40px"><a class="btn" href="#reserva">Reservo mi lugar</a></p>
 </div></section>
 
 <section id="lugar" class="lugar c"><div class="wrap">
@@ -198,64 +265,67 @@ footer{text-align:center;padding:50px 0 60px;font-size:18px;color:var(--muted)}
 <p class="kick">Cuándo</p>
 <h2 class="rz c ttl glow" data-t="ELIGE TU DÍA" data-grad data-tr="30" aria-label="Elige tu día"></h2>
 <div class="dates">
-<div class="date"><span class="rz c pe" data-t="26" data-tr="30" role="img" aria-label="26"></span><h3>Sábado 26 de diciembre</h3><p class="hor"></p></div>
-<div class="date"><span class="rz c pe" data-t="27" data-tr="30" role="img" aria-label="27"></span><h3>Domingo 27 de diciembre</h3><p class="hor"></p></div>
+<div class="date"><span class="rz c pe" data-t="26" data-tr="30" role="img" aria-label="26"></span><h3>Sábado 26 de diciembre</h3><p class="hor"></p><p class="cupo" data-d="26"></p></div>
+<div class="date"><span class="rz c pe" data-t="27" data-tr="30" role="img" aria-label="27"></span><h3>Domingo 27 de diciembre</h3><p class="hor"></p><p class="cupo" data-d="27"></p></div>
 </div>
 <p class="one">Cada retiro es de un solo día. Elige el tuyo.</p>
-<p style="margin-top:34px"><a class="btn solid" href="#reserva">Reservar mi lugar</a></p>
+<p class="note" style="margin-top:12px" id="cierreInsc"></p>
 </div></section>
 
 <section id="amanecer" class="dawn c"><div class="wrap">
-<p>Cuando abrazas a tu niño interior, algo en ti vuelve a amanecer.</p>
+<p>Cuando abrazas a la niña que fuiste, algo en ti vuelve a amanecer.</p>
 </div></section>
 
 <div class="lt">
-<section id="testimonios" class="c" style="padding-top:40px"><div class="wrap">
-<p class="kick">Voces</p>
-<h2 class="rz c ttl" data-t="TESTIMONIOS" data-tr="30" aria-label="Testimonios"></h2>
-<div class="tests" id="tests"></div>
+<section id="guia" style="padding-top:40px"><div class="wrap guide">
+<div class="slot" id="foto"></div>
+<div><p class="kick">Tu guía</p><h3 id="gNombre"></h3><p id="gBio"></p><ul class="cred" id="gCred"></ul></div>
 </div></section>
 
-<section id="guia" style="padding-top:0"><div class="wrap guide">
-<div class="slot" id="foto"></div>
-<div><p class="kick">Quién te acompaña</p><h3 id="gNombre"></h3><p id="gBio"></p></div>
+<section id="testimonios" class="c" style="padding-top:0"><div class="wrap">
+<p class="kick">Voces</p>
+<h2 class="rz c ttl" data-t="LO QUE DICEN" data-tr="30" aria-label="Lo que dicen quienes lo vivieron"></h2>
+<div class="tests" id="tests"></div>
+<p style="margin-top:44px"><a class="btn" href="#reserva">Quiero vivirlo</a></p>
 </div></section>
 
 <section id="reserva" style="padding-top:0"><div class="wrap">
+<p class="kick c">Tu inversión</p>
 <h2 class="rz c ttl" data-t="RESERVA TU LUGAR" data-tr="30" aria-label="Reserva tu lugar"></h2>
-<div class="res-box">
-<div>
-<p class="kick">Tu inversión</p>
-<p class="amt" id="precio"></p>
-<p style="color:var(--muted)" id="pago"></p>
-<ul class="inc" id="incluye"></ul>
-</div>
-<form id="form" novalidate>
-<label>Tu nombre<input type="text" id="fNombre" autocomplete="name" required></label>
-<label>Tu celular<input type="tel" id="fCel" autocomplete="tel" inputmode="tel" required></label>
-<fieldset><legend>Elige tu fecha</legend>
-<label class="opt"><input type="radio" name="fecha" id="f26" value="sábado 26 de diciembre"> Sábado 26 de diciembre</label>
-<label class="opt"><input type="radio" name="fecha" id="f27" value="domingo 27 de diciembre"> Domingo 27 de diciembre</label>
+<fieldset class="pick"><legend>1. Elige tu fecha</legend>
+<label class="opt"><input type="radio" name="fecha" id="f26" value="26"> Sábado 26 de diciembre</label>
+<label class="opt"><input type="radio" name="fecha" id="f27" value="27"> Domingo 27 de diciembre</label>
 </fieldset>
-<button class="btn solid" type="submit">Reservar por WhatsApp</button>
-<p id="fmsg" role="status"></p>
-</form>
-</div>
+<p class="pickl">2. Elige cómo quieres vivirlo</p>
+<div class="tiers" id="tiers"></div>
+<p class="paym" id="paym"></p>
+<p id="pmsg" class="c" role="status"></p>
 </div></section>
+
+<section id="protegido" style="padding-top:0"><div class="wrap"><div class="prot">
+<svg class="sun" id="sun2" viewBox="-60 -60 120 120" aria-hidden="true"></svg>
+<div><h3>Tu cupo está protegido</h3><p id="politica"></p></div>
+</div></div></section>
 
 <section id="preguntas" style="padding-top:0"><div class="wrap">
 <h2 class="rz c ttl" data-t="PREGUNTAS" data-tr="30" aria-label="Preguntas frecuentes"></h2>
 <div class="faq" id="faq"></div>
+<p class="c" style="margin-top:40px"><button class="btn" data-wa="duda">¿Otra duda? Escríbenos por WhatsApp</button></p>
 </div></section>
 
 <section id="cierre" style="padding-top:0"><div class="wrap"><div class="arch">
 <svg class="sun" id="sun" viewBox="-60 -60 120 120" aria-hidden="true"></svg>
-<h2 class="rz c" data-t="TU NIÑO INTERIOR|TE ESTÁ ESPERANDO" data-tr="30" aria-label="Tu niño interior te está esperando"></h2>
+<h2 class="rz c" data-t="LA NIÑA QUE FUISTE|TE ESTÁ ESPERANDO" data-tr="30" aria-label="La niña que fuiste te está esperando"></h2>
 <a class="btn solid" href="#reserva">Reservar mi lugar</a>
-</div></div></section>
+</div>
+<p class="legal">Este retiro es un espacio de bienestar y autoconocimiento. No es terapia y no reemplaza la atención psicológica, psiquiátrica ni médica. Si estás atravesando una crisis, busca ayuda profesional.</p>
+</div></section>
 <footer>Coloreando Corazones · Oriente Antioqueño · 2026</footer>
 </div>
 </div>
+
+<div class="dock" id="dock"><a class="btn solid" href="#reserva">Reservar mi lugar</a><button class="wa" data-wa="duda" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></button></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script src="lettering.js"></script>
 <script>
@@ -265,15 +335,26 @@ footer{text-align:center;padding:50px 0 60px;font-size:18px;color:var(--muted)}
    Lo que quede vacío se muestra como espacio por completar.
    ========================================================= */
 const CONFIG={
- whatsapp:'',            // solo números con indicativo, ej: 573001234567
- precio:'',              // ej: '$350.000 COP'
- pago:'',                // ej: 'Reserva con el 50%. El resto el día del retiro.'
- incluye:[],             // ej: ['Almuerzo y refrigerios','Materiales de arte','Transporte desde Medellín']
- horario:'',             // ej: '8:00 a. m. – 5:00 p. m.'
- lugar:'',               // ej: 'Reserva natural, El Retiro'
- video:'',               // ruta a un .mp4 (ej: 'video/vsl.mp4') o enlace de YouTube
- guia:{nombre:'',bio:'',foto:''}, // foto: ruta a la imagen
- testimonios:[]          // ej: [{texto:'…',nombre:'Ana',ciudad:'Medellín'}] — solo reales, con permiso
+ whatsapp:'',             // solo números con indicativo, ej: 573001234567
+ leadsUrl:'',             // opcional: dirección que recibe los datos del test (Google Sheets, Formspree…)
+ video:'',                // ruta a un .mp4 (ej: 'video/vsl.mp4') o enlace de YouTube
+ meditacion:'',           // enlace a la meditación de regalo para quienes aún no están listas
+ horario:'',              // ej: '8:00 a. m. – 5:00 p. m.'
+ lugar:'',                // ej: 'Finca …, El Retiro'
+ cupoMax:null,            // ej: 20  (tamaño real del grupo)
+ quedan:{26:null,27:null},// cupos que quedan, actualízalos a mano
+ cierreInscripciones:'',  // ej: 'Inscripciones abiertas hasta el viernes 25 a las 6:00 p. m.'
+ incluye:[],              // ej: ['Almuerzo consciente y refrigerios','Materiales de arte','Kit de bienvenida']
+ noIncluye:[],            // ej: ['Transporte']
+ pagos:'',                // ej: 'Paga con PSE, Nequi, Botón Bancolombia o tarjeta. Puedes reservar con un abono del 50 %.'
+ politica:'',             // texto final revisado por tu abogado (retracto y cambio de fecha)
+ niveles:[
+  {nombre:'Esencial',para:'Para ti',precio:'',incluye:['El día completo de retiro'],links:{26:'',27:''}},
+  {nombre:'Corazones compartidos',para:'Para ti y alguien que quieras',precio:'',incluye:['Dos cupos para el día completo'],links:{26:'',27:''}},
+  {nombre:'Ritual privado',para:'Experiencia VIP',precio:'',incluye:['El día completo de retiro'],links:{26:'',27:''}}
+ ],
+ guia:{nombre:'Aleja Hernández',bio:'',foto:'img/guia.jpg',credenciales:[]},
+ testimonios:[]           // solo reales y con permiso: [{texto:'…',nombre:'Ana',ciudad:'Medellín'}]
 };
 
 const $=id=>document.getElementById(id);
@@ -282,33 +363,57 @@ const ph=t=>`<span class="ph">${t}</span>`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NS='http://www.w3.org/2000/svg';
 const mk=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const li=a=>a.map(t=>`<li>${t}</li>`).join('');
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),4200);};
+const wa=txt=>{if(!CONFIG.whatsapp){toast('El número de WhatsApp de reservas aún no está configurado.');return;}location.href=`https://wa.me/${CONFIG.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(txt)}`;};
 
 /* ---------- contenido ---------- */
-$('lugarExacto').innerHTML='Lugar exacto: '+(CONFIG.lugar?esc(CONFIG.lugar):ph('por confirmar'));
-document.querySelectorAll('.hor').forEach(p=>p.innerHTML='Horario: '+(CONFIG.horario?esc(CONFIG.horario):ph('por confirmar')));
-$('precio').innerHTML=CONFIG.precio?esc(CONFIG.precio):ph('Precio');
-$('pago').innerHTML=CONFIG.pago?esc(CONFIG.pago):ph('Condiciones de pago');
-$('incluye').innerHTML=(CONFIG.incluye.length?CONFIG.incluye.map(esc):[ph('Lo que incluye el día')]).map(t=>`<li>${t}</li>`).join('');
-$('gNombre').innerHTML=CONFIG.guia.nombre?esc(CONFIG.guia.nombre):ph('Nombre de quien guía');
-$('gBio').innerHTML=CONFIG.guia.bio?esc(CONFIG.guia.bio):ph('Su camino, su formación y por qué creó Coloreando Corazones.');
-$('foto').innerHTML=CONFIG.guia.foto?`<img src="${esc(CONFIG.guia.foto)}" alt="${esc(CONFIG.guia.nombre)}">`:'Foto de quien guía el retiro';
-const T=CONFIG.testimonios.length?CONFIG.testimonios:[0,1,2].map(()=>null);
-$('tests').innerHTML=T.map(t=>t?`<figure class="t"><q>${esc(t.texto)}</q><figcaption>${esc(t.nombre)}${t.ciudad?' · '+esc(t.ciudad):''}</figcaption></figure>`:`<figure class="t"><q>${ph('Testimonio real de alguien que vivió el retiro')}</q><figcaption>Nombre · ciudad</figcaption></figure>`).join('');
+$('grupo').textContent=CONFIG.cupoMax?`Grupo de máximo ${CONFIG.cupoMax}`:'Grupo reducido';
+$('si').innerHTML=li(['Dices que sí cuando quieres decir no.','Te exiges ser perfecta y te cuesta descansar sin culpa.','Repites patrones en tus relaciones y no sabes de dónde vienen.','Cuidas de todos, pero rara vez te das un espacio a ti.','Sientes una tristeza o un vacío que no sabes nombrar.','Quieres entender tu historia con amor, no con juicio.']);
+$('ab').innerHTML=[['Ruido y autoexigencia','Un momento de calma para escucharte'],['Patrones que no entiendes','Más claridad sobre de dónde vienen'],['Postergarte una y otra vez','Un primer gesto real de cuidado hacia ti'],['Cargar sola con lo que sientes','Sentirte acompañada por otras mujeres']].map(([a,b])=>`<div class="abr"><p class="a">${a}</p><span aria-hidden="true">→</span><p class="b">${b}</p></div>`).join('');
 $('viv').innerHTML=[
- ['Meditación de reencuentro','Una guía suave para bajar al cuerpo y escuchar lo que tu niño interior necesita.'],
+ ['Bienvenida y círculo de apertura','Llegar, respirar y conocer al grupo con calma.'],
+ ['Meditación de reencuentro','Una guía suave para bajar al cuerpo y escuchar lo que tu niña interior necesita.'],
  ['Carta a quien fuiste','Escritura consciente para decirle lo que siempre necesitó oír.'],
  ['Arte y color','Colorear y crear para expresar lo que no cabe en palabras.'],
- ['Círculo de palabra','Un espacio seguro para compartir y ser escuchado sin juicio.'],
- ['Silencio y naturaleza','Tiempo para caminar, respirar y estar contigo entre montañas.'],
+ ['Almuerzo consciente y silencio','Tiempo para comer, caminar y estar contigo entre montañas.'],
  ['Ritual de cierre','Un gesto simbólico para integrar el día y llevarlo contigo.']
 ].map(([h,p],i)=>`<li><b>${['I','II','III','IV','V','VI'][i]}</b><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+$('agendaNota').innerHTML='Horario: '+(CONFIG.horario?esc(CONFIG.horario):ph('por confirmar'))+' · Sin sustancias de ningún tipo.';
+$('incx').innerHTML=`<div><h3>Incluye</h3><ul>${li(CONFIG.incluye.length?CONFIG.incluye.map(esc):[ph('Lo que incluye el día')])}</ul></div><div><h3>No incluye</h3><ul>${li(CONFIG.noIncluye.length?CONFIG.noIncluye.map(esc):[ph('Lo que no incluye')])}</ul></div>`;
+$('lugarExacto').innerHTML='Lugar exacto: '+(CONFIG.lugar?esc(CONFIG.lugar):ph('por confirmar'))+'. Te enviamos la ubicación al confirmar tu cupo.';
+document.querySelectorAll('.hor').forEach(p=>p.innerHTML='Horario: '+(CONFIG.horario?esc(CONFIG.horario):ph('por confirmar')));
+document.querySelectorAll('.cupo').forEach(p=>{const n=CONFIG.quedan[p.dataset.d];p.innerHTML=n==null?'Cupos: '+ph('por confirmar'):n>0?`Quedan <b>${n}</b> cupos`:'<b>Cupos agotados</b>';});
+$('cierreInsc').innerHTML=CONFIG.cierreInscripciones?esc(CONFIG.cierreInscripciones):'Cierre de inscripciones: '+ph('por confirmar');
+$('gNombre').textContent=CONFIG.guia.nombre||'';
+$('gBio').innerHTML=CONFIG.guia.bio?esc(CONFIG.guia.bio):ph('Su historia: por qué creó Coloreando Corazones y su propio camino de sanación.');
+$('gCred').innerHTML=li(CONFIG.guia.credenciales.length?CONFIG.guia.credenciales.map(esc):[ph('Formación y certificaciones'),ph('Número de mujeres acompañadas')]);
+$('foto').innerHTML=CONFIG.guia.foto?`<img src="${esc(CONFIG.guia.foto)}" alt="${esc(CONFIG.guia.nombre)}, facilitadora del retiro">`:'Foto de quien guía el retiro';
+const T=CONFIG.testimonios.length?CONFIG.testimonios:[0,1,2].map(()=>null);
+$('tests').innerHTML=T.map(t=>t?`<figure class="t"><q>${esc(t.texto)}</q><figcaption>${esc(t.nombre)}${t.ciudad?' · '+esc(t.ciudad):''}</figcaption></figure>`:`<figure class="t"><q>${ph('Testimonio real, con foto y permiso, de alguien que vivió el retiro')}</q><figcaption>Nombre · ciudad</figcaption></figure>`).join('');
+$('tiers').innerHTML=CONFIG.niveles.map((n,i)=>`<div class="tier${i===1?' mid':''}"><p class="tn">${esc(n.nombre)}</p><p class="tp">${esc(n.para)}</p><p class="amt">${n.precio?esc(n.precio):ph('Precio')}</p><ul>${li([...n.incluye.map(esc),ph(i===2?'Propuesta: sesión privada de seguimiento y kit':'Lo demás que incluye')])}</ul><button class="btn${i===1?' solid':''}" data-tier="${i}" id="tier${i}">Reservar ${esc(n.nombre.toLowerCase())}</button></div>`).join('');
+$('paym').innerHTML=CONFIG.pagos?esc(CONFIG.pagos):ph('Medios de pago: PSE, Nequi, Botón Bancolombia, tarjeta · opción de abono o cuotas');
+$('politica').innerHTML=CONFIG.politica?esc(CONFIG.politica):'Si compras en línea, tienes derecho de retracto según la ley colombiana. Y si no puedes asistir, puedes cambiar tu fecha o ceder tu cupo a otra persona hasta '+ph('X días')+' antes. '+ph('Texto por confirmar con tu abogado');
 $('faq').innerHTML=[
  ['¿Necesito experiencia previa?','No. No necesitas saber meditar ni dibujar. Solo ganas de darte este día.'],
+ ['¿Es terapia?','No. Es un espacio de bienestar y autoconocimiento, guiado con cuidado. No reemplaza la atención psicológica, psiquiátrica ni médica.'],
  ['¿El retiro dura dos días?','No. Es un retiro de un solo día: eliges el sábado 26 o el domingo 27 de diciembre.'],
- ['¿Dónde es exactamente?','En el Oriente Antioqueño. Te enviamos la ubicación exacta al confirmar tu reserva.'],
+ ['¿Y si me emociono?','Es natural y bienvenido. Participas a tu ritmo, puedes tomar pausas y nunca tienes que compartir lo que no quieras.'],
  ['¿Qué debo llevar?','Ropa cómoda y abrigo ligero. Al confirmar tu cupo te enviamos la lista completa.'],
- ['¿Cómo reservo?','Llena el formulario de reserva y te escribimos por WhatsApp para confirmar tu cupo y el pago.']
+ ['¿Cómo llego?','Es en el Oriente Antioqueño. Al confirmar tu cupo te enviamos la ubicación exacta y cómo llegar.'],
+ ['¿Puedo pagar con abono o en cuotas?',CONFIG.pagos?esc(CONFIG.pagos):'Escríbenos por WhatsApp y te contamos las opciones de pago.'],
+ ['¿Qué pasa si no puedo asistir?','Puedes cambiar tu fecha o ceder tu cupo según la política de “Tu cupo está protegido”.']
 ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* ---------- reserva: fecha + nivel → link de pago ---------- */
+$('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b)return;
+ const n=CONFIG.niveles[+b.dataset.tier],f=document.querySelector('input[name=fecha]:checked'),m=$('pmsg');
+ if(!f){m.textContent='Primero elige tu fecha: sábado 26 o domingo 27.';document.querySelector('.pick').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});return;}
+ const link=n.links[f.value];
+ if(link){location.href=link;return;}
+ m.textContent='';wa(`Hola, quiero reservar "${n.nombre}" para el ${f.value==='26'?'sábado 26':'domingo 27'} de diciembre en el Retiro Sanación del Niño Interior.`);
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wa]');if(b)wa('Hola, tengo una pregunta sobre el Retiro Sanación del Niño Interior.');});
 
 /* ---------- letras Raíz y dibujos en tinta ---------- */
 let seed=31;
@@ -331,7 +436,7 @@ document.querySelectorAll('.rz').forEach(el=>{
 {const svg=$('mt'),g=mk('g',{filter:`url(#${inkFilter(svg,90,'#F6D9A8',{seed:23})})`},svg);
  mk('path',{d:'M-190 0 L-95 -95 L-40 -45 L45 -150 L190 0',fill:'none',stroke:'#000','stroke-width':10,'stroke-linejoin':'round','stroke-linecap':'round'},g);
  mk('path',{d:'M12 -110 L45 -95 L78 -110',fill:'none',stroke:'#000','stroke-width':7,'stroke-linecap':'round'},g);}
-{const svg=$('sun'),g=mk('g',{filter:`url(#${inkFilter(svg,110,'#9B5137',{seed:17})})`},svg);
+for(const id of ['sun','sun2']){const svg=$(id),g=mk('g',{filter:`url(#${inkFilter(svg,110,'#9B5137',{seed:17})})`},svg);
  mk('circle',{r:20,fill:'none',stroke:'#000','stroke-width':7},g);
  for(let i=0;i<16;i++){const a=i/16*Math.PI*2,r2=i%2?46:54;mk('line',{x1:Math.cos(a)*34,y1:Math.sin(a)*34,x2:Math.cos(a)*r2,y2:Math.sin(a)*r2,stroke:'#000','stroke-width':5,'stroke-linecap':'round'},g);}}
 
@@ -343,34 +448,48 @@ $('play').addEventListener('click',()=>{
  box.innerHTML=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0" title="Video de presentación" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`:`<video src="${esc(v)}" controls autoplay playsinline></video>`;
 });
 
-/* ---------- test ---------- */
-const QS=['¿Sientes que repites patrones que vienen de tu infancia?','¿Te cuesta darte permiso para descansar, jugar o pedir lo que necesitas?','¿Te hablas con más dureza de la que usarías con un niño?','¿Sientes que es momento de sanar y empezar de nuevo?'];
-const OPS=['Sí','A veces','No'];
-const st=[];const save=()=>{};
+/* ---------- test: 4 preguntas → datos → resultado ---------- */
+const QS=[
+ {q:'¿Cuál de estas frases resuena más contigo últimamente?',o:['Me cuesta poner límites; digo que sí aunque quiera decir no','Me exijo ser perfecta y busco aprobación','Repito patrones en mis relaciones que no sé de dónde vienen','Siento un vacío o una tristeza que no sé nombrar','Ninguna exactamente, pero algo en mí pide atención']},
+ {q:'¿Qué has hecho hasta ahora para mirarte por dentro?',o:['Nada aún; este sería mi primer paso','He leído, escuchado podcasts o visto videos','He hecho talleres, círculos o terapia','Prefiero no responder']},
+ {q:'Eso que llevas tiempo dejando para después… ¿cómo se siente hoy?',o:['Siento que ya es el momento; no quiero seguir posponiéndome','Lo vengo sintiendo hace rato, pero aún me cuesta dar el paso','Tengo curiosidad; quiero entender primero de qué se trata','Ahora no es mi momento, pero quiero tenerlo presente']},
+ {q:'Este retiro es un día completo, presencial, de acompañamiento cercano, y una inversión en ti. ¿Cómo te sientes frente a darte este espacio?',o:['Estoy lista para darme este regalo y reservar mi lugar','Me encanta, pero quiero conocer valor, fechas y opciones de pago','Me interesa, pero hoy no tengo el espacio (tiempo o presupuesto)']}
+];
+const ans=[];let lead=null;
+const seg=()=>{const p3=ans[2],p4=ans[3];if(p4===0&&(p3===0||p3===1))return 'lista';if(p4===1||(p4===0&&p3===2))return 'umbral';return 'sembrando';};
+const SEG={lista:['Tu niña interior te está llamando','Sientes que es el momento, y eso ya es un acto de amor propio. Elige tu fecha y date este día.'],umbral:['Estás en el umbral','Algo en ti ya lo sabe; solo quieres sentirte segura antes de dar el paso. Escríbenos y resolvemos juntas tus dudas sobre valor, fechas y pagos.'],sembrando:['Estás sembrando','Está bien no estar lista hoy. Te dejamos un regalo para empezar a escucharte, y te avisamos de las próximas fechas.']};
 function quiz(){
- const i=st.length,q=$('quiz');
+ const q=$('quiz'),i=ans.length;
  if(i<QS.length){
-  q.innerHTML=`<p class="step">Pregunta ${i+1} de ${QS.length}</p><div class="dots">${QS.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><p class="q">${QS[i]}</p><div class="ops">${OPS.map((t,k)=>`<button class="btn" data-k="${k}" id="q${k}">${t}</button>`).join('')}</div>${i?'<button class="back" data-k="b" id="qb">Volver</button>':''}`;
+  q.innerHTML=`<p class="step">Pregunta ${i+1} de ${QS.length}</p><div class="dots">${QS.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><p class="q">${QS[i].q}</p><div class="opts">${QS[i].o.map((t,k)=>`<button class="op" data-k="${k}" id="q${i}o${k}">${t}</button>`).join('')}</div>${i?'<button class="back" data-k="b" id="qb">Volver</button>':''}`;
+ }else if(!lead){
+  q.innerHTML=`<p class="step">Último paso</p><p class="q">¿A quién le mostramos tu resultado?</p><form id="lf" class="lf" novalidate><label>Tu nombre<input type="text" id="lNombre" autocomplete="name"></label><label>Tu WhatsApp<input type="tel" id="lCel" autocomplete="tel" inputmode="tel"></label><label class="chk"><input type="checkbox" id="lOk"> Autorizo a Coloreando Corazones a contactarme por WhatsApp sobre este retiro y a tratar mis datos según la ley de protección de datos (Ley 1581 de 2012).</label><button class="btn solid" type="submit">Ver mi resultado</button><p id="lmsg" role="status"></p></form><button class="back" data-k="b" id="qb">Volver</button>`;
  }else{
-  const si=st.filter(k=>k<2).length;
-  const [h,p]=si>=2?['Este retiro es para ti.','Tu niño interior te está llamando. Date un día para escucharlo con calma, entre las montañas del Oriente Antioqueño.']:['Puede ser un hermoso regalo para ti.','Aunque hoy te sientas en calma, este día es un espacio para conocerte más y cuidar a quien fuiste.'];
-  q.innerHTML=`<div class="res"><h3>${h}</h3><p>${p}</p><a class="btn solid" href="#reserva">Reservar mi lugar</a><br><button class="back" data-k="r" id="qr">Repetir el test</button></div>`;
+  const s=seg(),[h,p]=SEG[s],first=lead.nombre.split(' ')[0];
+  const resumen=`Hola, soy ${lead.nombre}. Hice el test del retiro y salí "${h}". Me identifico con: "${QS[0].o[ans[0]]}".`;
+  const acts={
+   lista:`<a class="btn solid" href="#reserva">Elegir mi fecha y reservar</a><button class="back" data-w="${esc(resumen+' Quiero hablar antes de reservar.')}">Prefiero hablar antes por WhatsApp</button>`,
+   umbral:`<button class="btn solid" data-w="${esc(resumen+' Quiero conocer valor, fechas y opciones de pago.')}">Resolver mis dudas por WhatsApp</button><a class="back" href="#reserva">Ver opciones y precios</a>`,
+   sembrando:`${CONFIG.meditacion?`<a class="btn solid" href="${esc(CONFIG.meditacion)}" target="_blank" rel="noopener">Recibir mi meditación de regalo</a>`:`<button class="btn solid" data-w="${esc(resumen+' Me gustaría recibir la meditación de regalo.')}">Recibir mi meditación de regalo</button>`}<button class="back" data-w="${esc(resumen+' Avísame de las próximas fechas.')}">Avísame de próximas fechas</button>`
+  }[s];
+  q.innerHTML=`<div class="res"><p class="step">${esc(first)}, tu resultado</p><h3>${h}</h3><p>${p}</p><div class="ractions">${acts}</div><button class="back" data-k="r" id="qr">Repetir el test</button></div>`;
  }
 }
-$('quiz').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;if(k==='b')st.pop();else if(k==='r')st.length=0;else st.push(+k);quiz();save();});
-quiz();save();
-
-/* ---------- reserva por WhatsApp ---------- */
-$('form').addEventListener('submit',e=>{
- e.preventDefault();
- const n=$('fNombre').value.trim(),c=$('fCel').value.trim(),f=document.querySelector('input[name=fecha]:checked'),m=$('fmsg');
- if(!n||!c||!f){m.textContent='Completa tu nombre, tu celular y la fecha que prefieres.';return;}
- if(!CONFIG.whatsapp){m.textContent='Gracias, '+n+'. El número de WhatsApp de reservas aún no está configurado.';return;}
- const txt=`Hola, soy ${n}. Quiero reservar mi lugar en el Retiro Sanación del Niño Interior el ${f.value}. Mi celular es ${c}.`;
- const url=`https://wa.me/${CONFIG.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(txt)}`;
- m.innerHTML=`Listo. <a href="${url}" target="_blank" rel="noopener">Abrir WhatsApp para enviar tu reserva</a>`;
- location.href=url;
+$('quiz').addEventListener('click',e=>{
+ const w=e.target.closest('[data-w]');if(w){wa(w.dataset.w);return;}
+ const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
+ if(k==='b'){if(lead)lead=null;else ans.pop();}else if(k==='r'){ans.length=0;lead=null;}else ans.push(+k);
+ quiz();if(k!=='r'&&k!=='b')$('quiz').scrollIntoView({block:'nearest'});
 });
+$('quiz').addEventListener('submit',e=>{
+ e.preventDefault();const n=$('lNombre').value.trim(),c=$('lCel').value.trim(),m=$('lmsg');
+ if(!n||c.replace(/\D/g,'').length<7){m.textContent='Escribe tu nombre y un número de WhatsApp válido.';return;}
+ if(!$('lOk').checked){m.textContent='Necesitamos tu autorización para contactarte.';return;}
+ lead={nombre:n,celular:c};
+ if(CONFIG.leadsUrl)fetch(CONFIG.leadsUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...lead,resultado:seg(),respuestas:ans.map((a,i)=>QS[i].o[a]),fecha:new Date().toString()})}).catch(()=>{});
+ quiz();
+});
+quiz();
 
 /* =========================================================
    CIELO: de la noche estrellada al amanecer, según el scroll
@@ -387,7 +506,7 @@ function layout(){
  DPR=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;
  cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
  docH=document.documentElement.scrollHeight;
- dawnTop=top('amanecer');dawnBot=dawnTop+$('amanecer').offsetHeight;lightY=top('testimonios');
+ dawnTop=top('amanecer');dawnBot=dawnTop+$('amanecer').offsetHeight;lightY=top('guia');
  K=[[0,hex('#07050a')],[top('vivir'),hex('#120b08')],[top('lugar'),hex('#24140e')],[top('fechas'),hex('#5a2e1f')],[top('fechas')+$('fechas').offsetHeight*.7,hex('#8a4630')],[dawnTop+(dawnBot-dawnTop)*.35,hex('#b9714d')],[dawnTop+(dawnBot-dawnTop)*.7,hex('#e7b98c')],[dawnBot,hex('#ece0c8')],[lightY+300,hex('#EDE7D6')],[docH,hex('#EDE7D6')]];
  const stops=[];for(let y=0;y<=docH;y+=Math.max(200,docH/80))stops.push(`${rgb(colorAt(y))} ${(y/docH*100).toFixed(2)}%`);
  bg.style.height=docH+'px';bg.style.background=`linear-gradient(${stops.join(',')})`;
@@ -450,6 +569,7 @@ let rt;const relayout=()=>{clearTimeout(rt);rt=setTimeout(()=>{layout();if(reduc
 addEventListener('resize',relayout);addEventListener('load',relayout);
 const ro=new ResizeObserver(relayout);ro.observe($('page'));
 document.addEventListener('visibilitychange',()=>{on=!document.hidden;});
+const dock=()=>$('dock').classList.toggle('on',scrollY>innerHeight*.8);addEventListener('scroll',dock,{passive:true});dock();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
