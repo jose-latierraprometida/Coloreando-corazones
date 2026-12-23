@@ -1,0 +1,14 @@
+# Netlify publica solo la carpeta de la landing (sin compilar nada)
+[build]
+  publish = "landing"
+  command = ""
+
+# Cache largo para video e imágenes, para que la página cargue rápido
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
