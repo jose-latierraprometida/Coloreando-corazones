@@ -224,8 +224,8 @@ footer{padding-bottom:120px}
 <div class="facts"><span class="pe">Oriente Antioqueño</span><i>·</i><span class="pe">Sábado 26 o domingo 27 de diciembre</span><i>·</i><span class="dim">Retiro de un día</span><i>·</i><span class="dim" id="grupo"></span></div>
 </div>
 <div class="wrap" style="padding-bottom:110px">
-<div class="vbox"><div class="vsl" id="vsl"><img src="img/atardecer-16x9.jpg" alt="Montañas en forma de corazón al atardecer"><button class="play" id="play" aria-label="Reproducir video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></button><p class="vmsg" id="vmsg" role="status">Aquí se reproducirá el video de presentación.</p></div>
-<div class="vcap"><span>Mira este video antes de reservar</span><span>Video de presentación</span></div></div>
+<div class="vbox"><div class="vsl" id="vsl"><img src="img/vsl-portada.jpg" alt="Aleja Hernández en el video de presentación del retiro"><button class="play" id="play" aria-label="Reproducir video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></button><p class="vmsg" id="vmsg" role="status">Aquí se reproducirá el video de presentación.</p></div>
+<div class="vcap"><span>Mira este video antes de reservar</span><span>7 min</span></div></div>
 <p class="vtxt">Un día entre montañas para escuchar a la niña que fuiste, entender de dónde vienen tus patrones y volver a tratarte con ternura.</p>
 <div class="ctas"><a class="btn solid" href="#test">Descubre en qué momento estás · 1 min</a><a class="alink" href="#reserva">¿Ya lo decidiste? Reserva aquí</a></div>
 </div>
@@ -346,7 +346,7 @@ footer{padding-bottom:120px}
 const CONFIG={
  whatsapp:'',             // solo números con indicativo, ej: 573001234567
  leadsUrl:'',             // opcional: dirección que recibe los datos del test (Google Sheets, Formspree…)
- video:'',                // ruta a un .mp4 (ej: 'video/vsl.mp4') o enlace de YouTube
+ video:'video/vsl.mp4',   // ruta a un .mp4 (ej: 'video/vsl.mp4') o enlace de YouTube
  meditacion:'',           // enlace a la meditación de regalo para quienes aún no están listas
  horario:'',              // ej: '8:00 a. m. – 5:00 p. m.'
  lugar:'',                // ej: 'Finca …, El Retiro'
@@ -454,7 +454,7 @@ $('play').addEventListener('click',()=>{
  const v=CONFIG.video,box=$('vsl');
  if(!v){$('vmsg').style.display='block';return;}
  const yt=v.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
- box.innerHTML=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0" title="Video de presentación" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`:`<video src="${esc(v)}" controls autoplay playsinline></video>`;
+ box.innerHTML=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0" title="Video de presentación" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`:`<video src="${esc(v)}" poster="img/vsl-portada.jpg" controls autoplay playsinline preload="auto"></video>`;
 });
 
 /* ---------- test: 4 preguntas → datos → resultado ---------- */
