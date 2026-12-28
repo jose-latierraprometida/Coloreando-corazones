@@ -15,7 +15,9 @@ body{font:20px/1.6 'Google Sans',system-ui,sans-serif;color:var(--ink);backgroun
 #sun{position:absolute;left:50%;top:30%;width:42vmin;height:42vmin;margin:-21vmin 0 0 -21vmin;border-radius:50%;
  background:radial-gradient(circle,#FFF4DC 0 22%,rgba(255,226,170,.85) 30%,rgba(246,200,140,.35) 48%,rgba(246,200,140,0) 70%);will-change:transform,opacity}
 #far{bottom:22%;height:42%}#mid{bottom:8%;height:44%}#near{bottom:-2%;height:46%}
-#front{top:80%;height:calc(100% + 140vh);z-index:6}
+#front{top:calc(100% - 6vh);z-index:6}
+#front .edge{position:absolute;left:0;bottom:calc(100% - 2px);width:100%;height:auto;display:block}
+#front .fill{height:250vh;background:#46502F}
 .mist{position:absolute;left:-20%;width:140%;height:16%;background:radial-gradient(ellipse at center,rgba(255,248,236,.85),rgba(255,248,236,0) 70%);filter:blur(6px);will-change:transform,opacity}
 .title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:18vh;text-align:center;will-change:transform,opacity,filter;z-index:5}
 .rz svg{display:block;margin:0 auto;height:1em;overflow:visible}
@@ -86,12 +88,18 @@ function ridge(id,{top,amp,c1,c2,oct,blur,ferns}){const el=document.getElementBy
 ridge('far',{top:90,amp:200,c1:'#B9BDA4',c2:'#D9D3BC',oct:4,blur:1.4});
 ridge('mid',{top:120,amp:170,c1:'#8E9670',c2:'#A9AC88',oct:4,blur:.6});
 ridge('near',{top:150,amp:150,c1:'#66704A',c2:'#7A8258',oct:5});
-/* primer plano: borde con helechos, cuerpo sólido del mismo color de la sección 2 */
-{const el=document.getElementById('front');const W=1000,svg=mk('svg',{viewBox:`0 0 ${W} 1000`,preserveAspectRatio:'none'},el);svg.style.height='100%';
- const n=noise1(0,5);let p='M0 1000 L0 60';for(let x=0;x<=W;x+=4)p+=` L${x} ${(30+70*(1-n(x/W))).toFixed(1)}`;p+=` L${W} 1000 Z`;mk('path',{d:p,fill:'#46502F'},svg);
- const fr=mk('svg',{viewBox:`0 0 ${W} 200`,preserveAspectRatio:'none'},el);fr.style.cssText='position:absolute;left:0;top:-70px;width:100%;height:140px;height:auto;aspect-ratio:1000/200';
- const g=mk('g',{},fr);for(let i=0;i<70;i++){const x=R()*W,y=140+R()*40,h=50+R()*90,lean=(R()-.5)*40;let fp='';for(let k=0;k<11;k++){const t=k/11,yy=y-h*t,xx=x+lean*t*t,len=(1-t)*h*.3+3;fp+=` M${xx} ${yy} q${len*.6} ${-len*.5} ${len} ${-len*.15} M${xx} ${yy} q${-len*.6} ${-len*.5} ${-len} ${-len*.15}`}
-  mk('path',{d:`M${x} ${y} Q${x+lean*.5} ${y-h*.5} ${x+lean} ${y-h}`+fp,stroke:i%3?'#46502F':'#3C4528','stroke-width':2.6,fill:'none','stroke-linecap':'round'},g);}}
+/* primer plano: borde (cresta + helechos en el MISMO dibujo, así nunca se separan) + bloque sólido */
+{const el=document.getElementById('front');const W=1000,H=220;
+ const svg=mk('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'xMidYMax meet',class:'edge'},el);
+ const n=noise1(0,5),ry=x=>150+40*(1-n(x/W));
+ const back=mk('g',{},svg),front=mk('g',{},svg);
+ function fern(g,x,h,col,w){const y=ry(x)+6,lean=(R()-.5)*h*.35;let fp=`M${x} ${y} Q${x+lean*.5} ${y-h*.5} ${x+lean} ${y-h}`;
+  for(let k=1;k<12;k++){const t=k/12,yy=y-h*t,xx=x+lean*t*t,len=(1-t)*h*.3+2;fp+=` M${xx} ${yy} q${len*.6} ${-len*.5} ${len} ${-len*.15} M${xx} ${yy} q${-len*.6} ${-len*.5} ${-len} ${-len*.15}`}
+  mk('path',{d:fp,stroke:col,'stroke-width':w,fill:'none','stroke-linecap':'round'},g)}
+ for(let i=0;i<60;i++)fern(back,R()*W,60+R()*70,'#5A6440',2.2);
+ let p=`M0 ${H} L0 ${ry(0)}`;for(let x=0;x<=W;x+=4)p+=` L${x} ${ry(x).toFixed(1)}`;p+=` L${W} ${H} Z`;mk('path',{d:p,fill:'#46502F'},svg);
+ for(let i=0;i<55;i++)fern(front,R()*W,40+R()*60,i%3?'#46502F':'#3C4528',2.6);
+ const fill=document.createElement('div');fill.className='fill';el.appendChild(fill);}
 /* animación ligada al scroll, suavizada (sensación fluida sin secuestrar el scroll) */
 const $=id=>document.getElementById(id),hero=$('hero'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=0,tgt=0;const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
