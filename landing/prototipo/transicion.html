@@ -88,18 +88,37 @@ function ridge(id,{top,amp,c1,c2,oct,blur,ferns}){const el=document.getElementBy
 ridge('far',{top:90,amp:200,c1:'#B9BDA4',c2:'#D9D3BC',oct:4,blur:1.4});
 ridge('mid',{top:120,amp:170,c1:'#8E9670',c2:'#A9AC88',oct:4,blur:.6});
 ridge('near',{top:150,amp:150,c1:'#66704A',c2:'#7A8258',oct:5});
-/* primer plano: borde (cresta + helechos en el MISMO dibujo, así nunca se separan) + bloque sólido */
-{const el=document.getElementById('front');const W=1000,H=220;
+/* primer plano: borde (cresta + árboles en el MISMO dibujo, así nunca se separan) + bloque sólido
+   variantes: #ambos (por defecto: pinos detrás, eucaliptos delante), #pinos, #eucaliptos, #helechos */
+const TREE=(location.hash.slice(1)||'ambos');
+{const el=document.getElementById('front');const W=1000,H=TREE==='helechos'?220:330;
  const svg=mk('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'xMidYMax meet',class:'edge'},el);
- const n=noise1(0,5),ry=x=>150+40*(1-n(x/W));
+ const n=noise1(0,5),ry=x=>H-70+40*(1-n(x/W));
  const back=mk('g',{},svg),front=mk('g',{},svg);
  function fern(g,x,h,col,w){const y=ry(x)+6,lean=(R()-.5)*h*.35;let fp=`M${x} ${y} Q${x+lean*.5} ${y-h*.5} ${x+lean} ${y-h}`;
   for(let k=1;k<12;k++){const t=k/12,yy=y-h*t,xx=x+lean*t*t,len=(1-t)*h*.3+2;fp+=` M${xx} ${yy} q${len*.6} ${-len*.5} ${len} ${-len*.15} M${xx} ${yy} q${-len*.6} ${-len*.5} ${-len} ${-len*.15}`}
   mk('path',{d:fp,stroke:col,'stroke-width':w,fill:'none','stroke-linecap':'round'},g)}
- for(let i=0;i<60;i++)fern(back,R()*W,60+R()*70,'#5A6440',2.2);
+ function pine(g,x,h,col){const y=ry(x)+8,w=h*(.26+R()*.08),tiers=6+Math.floor(R()*3);
+  mk('rect',{x:x-1.6,y:y-h*.18,width:3.2,height:h*.2,fill:col},g);
+  let d='';for(let i=0;i<tiers;i++){const t=i/tiers,ty=y-h*.12-t*h*.86,tw=w*(1-t*.82),th=h*.26;
+   const j=()=>(R()-.5)*tw*.18;d+=`M${x} ${ty-th} L${x+tw+j()} ${ty+2} Q${x+tw*.5} ${ty-th*.12} ${x} ${ty+th*.05} Q${x-tw*.5} ${ty-th*.12} ${x-tw+j()} ${ty+2} Z `}
+  mk('path',{d,fill:col},g)}
+ function euca(g,x,h,col,trunk){const y=ry(x)+8,lean=(R()-.5)*h*.18,tx=x+lean,ty=y-h*.62;
+  mk('path',{d:`M${x-3} ${y} Q${x+lean*.4} ${y-h*.35} ${tx-1} ${ty} L${tx+1} ${ty} Q${x+lean*.4+2} ${y-h*.35} ${x+3} ${y} Z`,fill:trunk},g);
+  const br=3+Math.floor(R()*3);for(let i=0;i<br;i++){const bx0=x+lean*(.5+R()*.4),by0=y-h*(.35+R()*.3),ang=(R()-.5)*1.6-Math.PI/2,len=h*(.18+R()*.18);
+   const bx=bx0+Math.cos(ang)*len,by=by0+Math.sin(ang)*len*.9;mk('path',{d:`M${bx0} ${by0} Q${(bx0+bx)/2+(R()-.5)*10} ${(by0+by)/2} ${bx} ${by}`,stroke:trunk,'stroke-width':1.6,fill:'none'},g);
+   for(let k=0;k<18;k++){const cx=bx+(R()-.5)*h*.22,cy=by+(R()-.3)*h*.16,a=(R()-.5)*.8,l=6+R()*9;
+    mk('path',{d:`M${cx} ${cy} q${l*.35} ${l*.45} ${Math.sin(a)*l} ${l} q${-l*.45} ${-l*.35} ${-Math.sin(a)*l} ${-l}`,fill:col,opacity:.85},g);}}}
+ const draw=(g,big,col,col2,type)=>{type=type||TREE;const N=type==='helechos'?(big?55:60):type==='pinos'?(big?34:46):(big?14:20);
+  for(let i=0;i<N;i++){const x=R()*W;
+   if(type==='helechos')fern(g,x,big?40+R()*60:60+R()*70,big?(i%3?col:col2):col,big?2.6:2.2);
+   else if(type==='pinos')pine(g,x,big?120+R()*110:90+R()*90,big?(i%3?col:col2):col);
+   else euca(g,x,big?170+R()*110:130+R()*90,big?(i%3?'#5F6E52':'#6E7C60'):'#7E8A70',big?'#D9CDB8':'#C9BFA8');}};
+ draw(back,false,'#4F5A38','#4F5A38',TREE==='ambos'?'pinos':TREE);
  let p=`M0 ${H} L0 ${ry(0)}`;for(let x=0;x<=W;x+=4)p+=` L${x} ${ry(x).toFixed(1)}`;p+=` L${W} ${H} Z`;mk('path',{d:p,fill:'#46502F'},svg);
- for(let i=0;i<55;i++)fern(front,R()*W,40+R()*60,i%3?'#46502F':'#3C4528',2.6);
+ draw(front,true,'#46502F','#3C4528',TREE==='ambos'?'eucaliptos':TREE);
  const fill=document.createElement('div');fill.className='fill';el.appendChild(fill);}
+addEventListener('hashchange',()=>location.reload());
 /* animación ligada al scroll, suavizada (sensación fluida sin secuestrar el scroll) */
 const $=id=>document.getElementById(id),hero=$('hero'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=0,tgt=0;const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
