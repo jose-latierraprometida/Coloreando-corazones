@@ -1,0 +1,132 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boceto transiciones entre secciones</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#EDE7D6;--ink:#2B2420;--terra:#9B5137;--sand:#F6D9A8;--ochre:#915B20;--olive:#A69564;--brown:#4C2D1A;--peach:#F2B27A}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}
+body{font:20px/1.6 'Google Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+section{position:relative;padding:120px 24px 200px;text-align:center;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;position:relative;z-index:3}
+.rz svg{display:block;margin:0 auto;height:1em;overflow:visible}
+.eyeb{display:flex;align-items:center;justify-content:center;gap:16px;font-size:22px;color:var(--terra)}
+.eyeb .rz svg{display:inline-block}
+.sd{font-style:italic;font-size:30px;color:var(--brown)}
+.t1{font-size:clamp(96px,12vw,160px);color:var(--ink);margin-top:14px}
+.t2{font-size:clamp(34px,4.4vw,58px);color:var(--terra);margin-top:22px}
+.lead{font-style:italic;font-size:24px;color:var(--brown);margin:34px auto 0;max-width:620px}
+.facts{margin-top:18px;color:var(--ochre);font-size:20px}
+.arch{width:min(640px,100%);aspect-ratio:4/4.6;margin:50px auto 0;border-radius:320px 320px 26px 26px;overflow:hidden;position:relative;box-shadow:0 30px 60px -30px rgba(76,45,26,.45);border:8px solid #FBF6EA}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.arch .play{position:absolute;left:50%;bottom:16%;translate:-50% 0;width:92px;height:92px;border-radius:50%;background:rgba(251,246,234,.92);display:grid;place-items:center}
+.arch .play::after{content:'';border-left:26px solid var(--terra);border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:8px}
+.cap{margin-top:16px;color:var(--brown);font-size:18px}
+.h2{font-size:clamp(44px,6vw,76px);color:var(--ink)}
+.kick{color:var(--terra);font-size:19px;letter-spacing:.04em;margin-bottom:12px}
+ul.si{list-style:none;padding:0;margin:50px auto 0;max-width:680px;text-align:left}
+ul.si li{font-size:23px;padding:20px 0 20px 46px;border-top:1px solid rgba(76,45,26,.18);position:relative}
+ul.si li::before{content:'';position:absolute;left:4px;top:31px;width:18px;height:18px;border-radius:50%;border:2px solid var(--terra)}
+.dates{display:flex;gap:28px;justify-content:center;margin-top:50px;flex-wrap:wrap}
+.date{width:250px;padding:50px 20px 34px;border-radius:125px 125px 22px 22px;border:2px solid currentColor}
+.date .rz{font-size:110px}
+.date p{margin:10px 0 0;font-size:22px}
+.btn{display:inline-block;margin-top:46px;padding:20px 46px;border-radius:999px;font-size:21px;font-weight:500;background:var(--ink);color:var(--cream)}
+.edge{position:absolute;left:0;right:0;width:100%;pointer-events:none;z-index:2;display:block}
+.float{position:absolute;pointer-events:none;z-index:4}
+/* A */
+body.A #s1{background:linear-gradient(180deg,#F7D7B0 0%,#F6E3C8 38%,#F2E9D8 100%)}
+body.A #s2{background:#EDE7D6}
+body.A #s3{background:#E9D2AC}
+body.A #s4{background:var(--terra);color:#FBF3E4}
+body.A #s4 .h2{color:#FBF3E4}body.A #s4 .kick{color:var(--sand)}
+body.A #s4 .btn{background:#FBF3E4;color:var(--terra)}
+/* B */
+body.B{background:#E4D8BF}
+body.B section{margin-top:-70px}
+body.B #s1{background:#F4E6CF;margin-top:0}
+body.B #s2{background:#FBF6EA}
+body.B #s3{background:#F6D9A8}
+body.B #s4{background:#EDE7D6}
+body.B .paper{position:absolute;left:-2%;right:-2%;top:0;height:110px;z-index:2;filter:drop-shadow(0 -10px 14px rgba(76,45,26,.18))}
+.label{position:fixed;top:14px;left:14px;z-index:10;background:var(--ink);color:var(--cream);font-size:15px;padding:8px 14px;border-radius:999px}
+@media(max-width:600px){section{padding:90px 20px 150px}.eyeb{font-size:16px;gap:10px}.sd{font-size:22px}.lead{font-size:20px}.arch{border-width:6px}ul.si li{font-size:20px}.date{width:100%;max-width:300px}.date .rz{font-size:90px}}
+</style></head><body>
+<div class="label" id="label"></div>
+<section id="s1" style="padding-top:200px"><div class="wrap">
+ <svg id="sunA" class="float" viewBox="-60 -60 120 120" style="width:150px;left:50%;top:-150px;translate:-50% 0;opacity:.9"></svg>
+ <div class="eyeb"><span class="rz" data-t="RETIRO" data-tr="90"></span><span class="sd">sanación del</span></div>
+ <div class="rz t1" data-t="NIÑO" data-tr="40"></div>
+ <div class="rz t2" data-t="INTERIOR" data-tr="95"></div>
+ <p class="lead">Para quien cuida de todos… menos del niño que fue.</p>
+ <p class="facts">Oriente Antioqueño · Sábado 9 o domingo 10 de enero · 20 cupos por fecha</p>
+ <div class="arch"><img src="../img/vsl-portada.jpg" alt=""><span class="play"></span></div>
+ <p class="cap">Mira este video antes de reservar · 7 min</p>
+</div></section>
+<section id="s2"><div class="wrap">
+ <p class="kick">Para quién es</p><div class="rz h2" data-t="ESTE DÍA|ES PARA TI SI" data-tr="40"></div>
+ <ul class="si"><li>Te cuesta poner límites y dices que sí aunque quieras decir no.</li><li>Sientes culpa cuando descansas o te pones en primer lugar.</li><li>Cuidas de todos, pero rara vez te das un espacio a ti.</li><li>Repites patrones que no sabes de dónde vienen.</li></ul>
+</div></section>
+<section id="s3"><div class="wrap">
+ <p class="kick">Dónde</p><div class="rz h2" data-t="ORIENTE|ANTIOQUEÑO" data-tr="40" style="color:var(--terra)"></div>
+ <p class="lead">Un día entre montañas, agua y silencio, lejos del ruido, para escucharte de verdad.</p>
+</div></section>
+<section id="s4"><div class="wrap">
+ <p class="kick">Cuándo</p><div class="rz h2" data-t="ELIGE TU DÍA" data-tr="40"></div>
+ <div class="dates"><div class="date"><div class="rz" data-t="9" data-tr="10"></div><p>Sábado 9 de enero</p></div><div class="date"><div class="rz" data-t="10" data-tr="10"></div><p>Domingo 10 de enero</p></div></div>
+ <a class="btn">Reservar mi lugar</a>
+</div></section>
+<script src="../lettering.js"></script>
+<script>
+const V=(location.hash.slice(1)||'A');document.body.className=V;
+document.getElementById('label').textContent=V==='A'?'Propuesta A · Montañas entintadas + elementos que flotan':'Propuesta B · Papel rasgado + acuarela';
+const NS='http://www.w3.org/2000/svg',mk=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+let S=7;const R=()=>{S=(S*16807)%2147483647;return S/2147483647};
+let seed=31;
+document.querySelectorAll('.rz').forEach(el=>{const color=getComputedStyle(el).color,tr=+el.dataset.tr||30;
+ el.dataset.t.split('|').forEach(line=>{const svg=mk('svg',{'aria-hidden':'true'},el);const w=drawRaiz(svg,line,{x:0,y:100,cap:100,color,track:tr,seed:seed++});svg.setAttribute('viewBox',`-20 -55 ${w+40} 185`);svg.style.width=((w+40)/100)+'em';});});
+function sun(svg,color){const g=mk('g',{filter:`url(#${inkFilter(svg,110,color,{seed:17})})`},svg);mk('circle',{r:20,fill:'none',stroke:'#000','stroke-width':7},g);
+ for(let i=0;i<16;i++){const a=i/16*Math.PI*2,r2=i%2?46:54;mk('line',{x1:Math.cos(a)*34,y1:Math.sin(a)*34,x2:Math.cos(a)*r2,y2:Math.sin(a)*r2,stroke:'#000','stroke-width':5,'stroke-linecap':'round'},g);}}
+sun(document.getElementById('sunA'),'#9B5137');
+const W=1600;
+function ridge(base,amp,peaks,jit){let pts=[],n=80;for(let i=0;i<=n;i++){const x=i/n*W;let y=base;for(const[p,a,wd] of peaks)y-=a*Math.exp(-((x-p)**2)/(2*wd*wd));y+=(R()-.5)*jit;pts.push([x,y]);}return pts}
+const path=(pts,H)=>'M0 '+H+' L'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+` L${W} ${H} Z`;
+const line=pts=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+function defsWater(svg,id,sc){const d=mk('defs',{},svg);const f=mk('filter',{id,x:'-5%',y:'-20%',width:'110%',height:'140%'},d);
+ mk('feTurbulence',{type:'fractalNoise',baseFrequency:'0.012 0.03',numOctaves:3,seed:sc,result:'n'},f);
+ mk('feDisplacementMap',{in:'SourceGraphic',in2:'n',scale:22,result:'d'},f);mk('feGaussianBlur',{in:'d',stdDeviation:1.2},f);return d}
+function edgeA(sec,next,layers){const H=360,svg=mk('svg',{class:'edge',viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none'},null);svg.style.bottom='-2px';svg.style.height='300px';
+ const id='w'+Math.floor(R()*1e6);defsWater(svg,id,Math.floor(R()*50));
+ layers.forEach(([base,amp,col,op,ink])=>{const pk=[[R()*W*.3+100,amp,140+R()*90],[W*.45+R()*200,amp*1.25,170+R()*80],[W*.8+R()*150,amp*.9,150+R()*90]];const pts=ridge(base,amp,pk,16);
+  mk('path',{d:path(pts,H),fill:col,opacity:op,filter:`url(#${id})`},svg);
+  if(ink){const g=mk('g',{filter:`url(#${inkFilter(svg,60,'#2B2420',{seed:5})})`},svg);mk('path',{d:line(pts),fill:'none',stroke:'#000','stroke-width':3.2,'stroke-linejoin':'round'},g);}});
+ mk('path',{d:path(ridge(H-30,0,[],10),H),fill:next},svg);
+ sec.appendChild(svg);}
+function birds(sec,n,col,top){for(let i=0;i<n;i++){const s=mk('svg',{class:'float',viewBox:'-30 -14 60 28'},sec);const w=40+R()*34;
+ s.style.width=w+'px';s.style.left=(8+R()*80)+'%';s.style.bottom=(top+R()*160)+'px';
+ const g=mk('g',{filter:`url(#${inkFilter(s,40,col,{seed:9+i})})`},s);mk('path',{d:'M-26 2 Q-13 -12 0 3 Q13 -12 26 2',fill:'none',stroke:'#000','stroke-width':3.4,'stroke-linecap':'round'},g);}}
+function leaf(sec,x,y,rot,col,size){const s=mk('svg',{class:'float',viewBox:'-50 -50 100 100'},sec);s.style.width=size+'px';s.style.left=x;s.style.bottom=y;s.style.transform=`rotate(${rot}deg)`;
+ const g=mk('g',{filter:`url(#${inkFilter(s,70,col,{seed:3})})`},s);mk('path',{d:'M0 -42 C28 -22 28 22 0 42 C-28 22 -28 -22 0 -42 Z',fill:'none',stroke:'#000','stroke-width':4},g);mk('path',{d:'M0 -36 L0 40',stroke:'#000','stroke-width':3},g);
+ for(let k=-2;k<=2;k++)mk('path',{d:`M0 ${k*13} L${k%2?14:-14} ${k*13-12}`,stroke:'#000','stroke-width':2.4},g);}
+const s1=document.getElementById('s1'),s2=document.getElementById('s2'),s3=document.getElementById('s3'),s4=document.getElementById('s4');
+if(V==='A'){
+ edgeA(s1,'#EDE7D6',[[250,150,'#F2B27A',.55,false],[290,120,'#A69564',.55,true],[320,70,'#9B5137',.35,false]]);
+ edgeA(s2,'#E9D2AC',[[260,130,'#A69564',.45,false],[310,90,'#915B20',.35,true]]);
+ edgeA(s3,'#9B5137',[[240,170,'#F2B27A',.6,false],[285,130,'#915B20',.55,true],[320,80,'#4C2D1A',.35,false]]);
+ birds(s1,4,'#4C2D1A',140);birds(s3,3,'#4C2D1A',120);
+ leaf(s2,'6%','-40px',-25,'#A69564',90);leaf(s2,'86%','-70px',30,'#915B20',70);leaf(s3,'80%','40px',15,'#A69564',80);
+ const sb=mk('svg',{class:'float',viewBox:'-60 -60 120 120'},s3);sb.style.width='140px';sb.style.left='12%';sb.style.bottom='130px';sun(sb,'#915B20');
+}else{
+ [s2,s3,s4].forEach((sec,i)=>{const H=120,svg=mk('svg',{class:'paper',viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none'},null);
+  let d=`M0 ${H} L0 60`;for(let x=0;x<=W;x+=14){d+=` L${x} ${40+Math.sin(x/97+i)*10+(R()-.5)*22}`}d+=` L${W} ${H} Z`;
+  mk('path',{d,fill:getComputedStyle(sec).backgroundColor},svg);
+  let d2='M0 '+(48);for(let x=0;x<=W;x+=14){d2+=` L${x} ${52+Math.sin(x/97+i)*10+(R()-.5)*16}`}mk('path',{d:d2,fill:'none',stroke:'rgba(255,255,255,.7)','stroke-width':4},svg);
+  svg.style.top='-80px';sec.insertBefore(svg,sec.firstChild);});
+ const blob=(sec,col,x,y,w,op)=>{const s=mk('svg',{class:'float',viewBox:'-100 -100 200 200'},sec);s.style.width=w+'px';s.style.left=x;s.style.top=y;
+  const id='b'+Math.floor(R()*1e6);const f=mk('filter',{id},mk('defs',{},s));mk('feTurbulence',{type:'fractalNoise',baseFrequency:.025,numOctaves:3,seed:Math.floor(R()*90)},f);mk('feDisplacementMap',{in:'SourceGraphic',scale:40},f);mk('feGaussianBlur',{stdDeviation:2},f);
+  mk('circle',{r:70,fill:col,opacity:op,filter:`url(#${id})`},s);mk('circle',{r:44,cx:30,cy:20,fill:col,opacity:op*.8,filter:`url(#${id})`},s);s.style.zIndex=1;};
+ blob(s1,'#F2B27A','-6%','40px',420,.45);blob(s1,'#A69564','80%','60%',360,.35);
+ blob(s2,'#F2B27A','78%','-140px',380,.4);blob(s3,'#9B5137','-8%','-160px',420,.25);blob(s4,'#A69564','82%','-150px',330,.35);
+ const sb=mk('svg',{class:'float',viewBox:'-60 -60 120 120'},s3);sb.style.width='130px';sb.style.right='10%';sb.style.top='-60px';sun(sb,'#9B5137');
+ leaf(s2,'8%','-30px',-20,'#915B20',80);leaf(s4,'84%','40px',25,'#A69564',80);
+}
+document.fonts.ready.then(()=>document.body.dataset.ready=1);
+</script></body></html>
