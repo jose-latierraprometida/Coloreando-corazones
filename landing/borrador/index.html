@@ -1,10 +1,10 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Retiro Sanación del Niño Interior · Coloreando Corazones</title>
-<meta name="description" content="Un día para volver a mirarte con ternura. Sábado 9 o domingo 10 de enero de 2027 en el Oriente Antioqueño, con Alejandra Hernández. Cupos limitados.">
+<meta name="description" content="Un día para volver a mirarte con ternura. Cuatro fechas en enero de 2027 (16, 17, 30 y 31) en el Oriente Antioqueño, con Alejandra Hernández. 20 cupos por fecha.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#46502F">
 <meta property="og:title" content="Retiro Sanación del Niño Interior">
-<meta property="og:description" content="Sábado 9 o domingo 10 de enero · Oriente Antioqueño · 20 cupos por día">
+<meta property="og:description" content="16, 17, 30 o 31 de enero · Oriente Antioqueño · 20 cupos por día">
 <meta property="og:image" content="/img/guia.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
@@ -138,8 +138,8 @@ blockquote cite{display:block;margin-top:16px;font:500 18px 'Google Sans';color:
 .details span{font-size:18px;color:#E5DCC6}
 .pick{margin:56px auto 0;text-align:center}
 .pick p{margin:0 0 16px;font-size:22px;color:var(--sand)}
-.days{display:inline-flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.day{min-width:220px;padding:18px 26px;border-radius:22px;border:2px solid rgba(246,238,220,.45);background:transparent;color:#FBF3E4;font:500 22px/1.3 'Google Sans';cursor:pointer;transition:all .25s}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,200px));gap:12px;justify-content:center}
+.day{min-width:0;padding:18px 26px;border-radius:22px;border:2px solid rgba(246,238,220,.45);background:transparent;color:#FBF3E4;font:500 22px/1.3 'Google Sans';cursor:pointer;transition:all .25s}
 .day small{display:block;font-weight:400;font-size:17px;color:#E5DCC6}
 .day[aria-pressed=true]{background:#FBF3E4;color:#2B2420;border-color:#FBF3E4}
 .day[aria-pressed=true] small{color:#6B5A4E}
@@ -157,6 +157,8 @@ blockquote cite{display:block;margin-top:16px;font:500 18px 'Google Sans';color:
 .tier .btn{width:100%;font-size:20px;padding:16px 20px}
 .payinfo{margin:40px auto 0;max-width:760px;text-align:center;font-size:20px;color:#E5DCC6}
 .payinfo b{color:#FBF3E4;font-weight:500}
+.tier .pay{display:block;margin-top:14px;text-align:center;font-size:18px;color:var(--brown);text-underline-offset:4px}
+.pay-ab{color:var(--sand);font-weight:500;text-underline-offset:4px}
 /* ---------- FAQ (crema) ---------- */
 .s-faq{background:var(--cream);padding:40px 0 140px;z-index:12}
 details{background:var(--paper);border-radius:22px;margin:14px 0;border:1px solid rgba(76,45,26,.08)}
@@ -189,8 +191,7 @@ footer a{color:#F6D9A8}
  .details{grid-template-columns:1fr 1fr}
  .tiers{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}
  .tier.feat{order:-1}
- .day{min-width:0;flex:1}
- .days{display:flex}
+ .days{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){body{font-size:19px}.eyeb{gap:10px}.vsl.mini{bottom:92px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hint i,.vsl .play b{animation:none}html{scroll-behavior:auto}}
@@ -220,7 +221,7 @@ footer a{color:#F6D9A8}
    <button class="x" id="vslx" aria-label="Cerrar video">×</button>
   </div>
  </div>
- <p class="facts" id="facts"><b>Sábado 9 o domingo 10 de enero</b> · Oriente Antioqueño</p>
+ <p class="facts" id="facts"><b>16, 17, 30 y 31 de enero</b> · Oriente Antioqueño</p>
  <div class="layer" id="front"></div>
  <div class="hint" id="hint">Desliza<i></i></div>
 </div></div>
@@ -292,7 +293,7 @@ footer a{color:#F6D9A8}
 <section class="s-reserva" id="reserva"><div class="edge-top" data-edge="#46502F" data-seed="21" data-trees="1"></div><div class="wrap">
  <div class="c"><p class="kick rv">Reserva tu lugar</p>
  <h2 class="rz h2 rv" data-t="ELIGE TU DÍA" data-tr="40" aria-label="Elige tu día"></h2>
- <p class="lead rv" style="color:#E5DCC6">Es un retiro de <b style="color:#FBF3E4">un solo día</b>. Hay dos fechas para que elijas la que mejor te quede.</p></div>
+ <p class="lead rv" style="color:#E5DCC6">Es un retiro de <b style="color:#FBF3E4">un solo día</b>. Hay cuatro fechas para que elijas la que mejor te quede.</p></div>
  <div class="details">
   <div class="rv"><b>1 día</b><span>9:00 a. m. a 6:00 p. m.</span></div>
   <div class="rv"><b>20 cupos</b><span>por cada fecha</span></div>
@@ -301,8 +302,10 @@ footer a{color:#F6D9A8}
  </div>
  <div class="pick rv"><p>1. Elige tu día</p>
   <div class="days" role="group" aria-label="Elige tu día">
-   <button class="day" data-day="sábado 9 de enero" aria-pressed="false">Sábado 9<small>de enero de 2027</small></button>
-   <button class="day" data-day="domingo 10 de enero" aria-pressed="false">Domingo 10<small>de enero de 2027</small></button>
+   <button class="day" data-day="sábado 16 de enero" aria-pressed="false">Sábado 16<small>de enero</small></button>
+   <button class="day" data-day="domingo 17 de enero" aria-pressed="false">Domingo 17<small>de enero</small></button>
+   <button class="day" data-day="sábado 30 de enero" aria-pressed="false">Sábado 30<small>de enero</small></button>
+   <button class="day" data-day="domingo 31 de enero" aria-pressed="false">Domingo 31<small>de enero</small></button>
   </div>
  </div>
  <div class="pick rv" style="margin-top:44px"><p>2. Elige cómo quieres vivirlo</p></div>
@@ -310,17 +313,17 @@ footer a{color:#F6D9A8}
   <div class="tier rv"><h3>Individual</h3><p class="for">Un día completo para ti</p>
    <div class="price">$490.000<small>por persona</small></div>
    <ul><li>Retiro completo de 9 a. m. a 6 p. m.</li><li>Todas las actividades y materiales</li><li>Almuerzo y snack</li></ul>
-   <a class="btn btn-wa" data-tier="Individual ($490.000)" href="#">Reservar</a></div>
+   <a class="btn btn-wa" data-tier="Individual ($490.000)" href="#">Reservar por WhatsApp</a><a class="pay" data-pay="individual" href="https://checkout.wompi.co/l/112Bqe">o paga ahora con tarjeta, PSE o Nequi</a></div>
   <div class="tier feat rv"><span class="badge">La más completa</span><h3>Con sesión de integración</h3><p class="for">Para seguir tu proceso después</p>
    <div class="price">$650.000<small>por persona</small></div>
    <ul><li>Todo lo de la opción individual</li><li>Una sesión 1 a 1 con Alejandra después del retiro</li><li>Para integrar lo vivido con acompañamiento</li></ul>
-   <a class="btn btn-wa" data-tier="Con sesión de integración ($650.000)" href="#">Reservar</a></div>
+   <a class="btn btn-wa" data-tier="Con sesión de integración ($650.000)" href="#">Reservar por WhatsApp</a><a class="pay" data-pay="integracion" href="https://checkout.wompi.co/l/dwINEO">o paga ahora con tarjeta, PSE o Nequi</a></div>
   <div class="tier rv"><h3>Acompañada</h3><p class="for">Ven con tu mamá, pareja, hermana o amigo</p>
    <div class="price">$900.000<small>por las dos personas · $450.000 cada una</small></div>
    <ul><li>Retiro completo para dos personas</li><li>Todas las actividades y materiales</li><li>Almuerzo y snack para ambas</li></ul>
-   <a class="btn btn-wa" data-tier="Acompañada para dos ($900.000)" href="#">Reservar</a></div>
+   <a class="btn btn-wa" data-tier="Acompañada para dos ($900.000)" href="#">Reservar por WhatsApp</a><a class="pay" data-pay="acompanada" href="https://checkout.wompi.co/l/l9Hr7B">o paga ahora con tarjeta, PSE o Nequi</a></div>
  </div>
- <p class="payinfo rv">Al tocar <b>Reservar</b> se abre WhatsApp con tu elección lista para enviar. Puedes <b>pagar el total o separar tu cupo con un abono de $200.000</b>, por transferencia o con tarjeta. Tu cupo queda confirmado cuando recibimos el pago.</p>
+ <p class="payinfo rv">Al tocar <b>Reservar por WhatsApp</b> se abre WhatsApp con tu elección lista para enviar. Si ya te decidiste, puedes pagar en línea con tarjeta, PSE o Nequi.<br>¿Prefieres separar tu cupo? <a class="pay-ab" data-pay="abono" href="https://checkout.wompi.co/l/FCrE7L">Paga un abono de $200.000</a> y el resto antes del retiro. Tu cupo queda confirmado cuando recibimos el pago.</p>
 </div></section>
 
 <!-- 7 · PREGUNTAS -->
@@ -328,7 +331,7 @@ footer a{color:#F6D9A8}
  <p class="kick rv">Antes de reservar</p>
  <h2 class="rz h2 rv" data-t="PREGUNTAS|FRECUENTES" data-tr="40" aria-label="Preguntas frecuentes"></h2>
  <div class="faqs">
-  <details class="rv"><summary>¿Es un retiro de uno o de dos días?</summary><p>De un solo día. Eliges si vienes el sábado 9 o el domingo 10 de enero; las dos fechas tienen el mismo contenido.</p></details>
+  <details class="rv"><summary>¿Es un retiro de uno o de dos días?</summary><p>De un solo día. Eliges una de las cuatro fechas: sábado 16, domingo 17, sábado 30 o domingo 31 de enero. Todas tienen el mismo contenido.</p></details>
   <details class="rv"><summary>¿Y si lloro?</summary><p>Está permitido y es bienvenido, pero no es obligatorio. Cada persona vive el día a su manera y el grupo es un espacio de respeto.</p></details>
   <details class="rv"><summary>¿Tengo que contar mi historia frente a todos?</summary><p>No. Participas a tu ritmo y compartes solo lo que quieras compartir.</p></details>
   <details class="rv"><summary>¿Necesito experiencia previa?</summary><p>No. El retiro está pensado tanto para quien da su primer paso como para quien ya ha hecho otros procesos.</p></details>
@@ -346,11 +349,11 @@ footer a{color:#F6D9A8}
  <h2 class="rz h2 rv" data-t="TU NIÑO INTERIOR|TE ESTÁ|ESPERANDO" data-tm="TU NIÑO|INTERIOR|TE ESTÁ|ESPERANDO" data-tr="40" aria-label="Tu niño interior te está esperando"></h2>
  <p class="rv">Lleva años esperando que alguien lo mire con ternura. Ese alguien puedes ser tú.</p>
  <a class="btn btn-wa rv" href="#reserva">Quiero reservar mi lugar</a>
- <small class="rv">Sábado 9 o domingo 10 de enero de 2027 · 20 cupos por día</small>
+ <small class="rv">16, 17, 30 y 31 de enero de 2027 · 20 cupos por día</small>
 </div></section>
 <footer>Coloreando Corazones · Oriente Antioqueño, Colombia<br><a id="waFoot" href="#">WhatsApp 320 699 5821</a></footer>
 
-<div class="bar" id="bar"><div class="bt"><b>9 o 10 de enero · 1 día</b><span>Desde $490.000 · 20 cupos por día</span></div><a class="btn btn-wa" href="#reserva">Reservar</a></div>
+<div class="bar" id="bar"><div class="bt"><b>16, 17, 30 o 31 de enero · 1 día</b><span>Desde $490.000 · 20 cupos por día</span></div><a class="btn btn-wa" href="#reserva">Reservar</a></div>
 <canvas id="fx"></canvas>
 
 <script src="/lettering.js"></script>
@@ -460,6 +463,7 @@ const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 document.querySelectorAll('[data-tier]').forEach(a=>{a.target='_blank';a.rel='noopener';
  const upd=()=>a.href=wa(`Hola Aleja, vengo de la página del retiro Sanación del Niño Interior. Quiero reservar la opción ${a.dataset.tier} para el ${day||'(aún no elijo el día)'}. ¿Me envías los datos de pago?`);
  upd();a.addEventListener('pointerdown',upd);a.addEventListener('focus',upd);a.addEventListener('click',()=>{upd();track('whatsapp_click',{opcion:a.dataset.tier,dia:day})})});
+document.querySelectorAll('[data-pay]').forEach(a=>{a.target='_blank';a.rel='noopener';a.addEventListener('click',()=>track('wompi_click',{opcion:a.dataset.pay,dia:day}))});
 $('waFoot').href=wa('Hola Aleja, vengo de la página del retiro Sanación del Niño Interior y tengo una pregunta.');$('waFoot').target='_blank';
 
 /* ---------- barra fija ---------- */

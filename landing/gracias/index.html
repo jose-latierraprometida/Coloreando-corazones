@@ -12,13 +12,13 @@ small{display:block;margin-top:26px;color:#6B5A4E;font-size:18px}
 </style></head><body><main>
 <div class="rz h" data-t="GRACIAS"></div>
 <p><b>Tu pago fue recibido y tu lugar en el retiro está reservado.</b></p>
-<p>Para terminar, escríbenos por WhatsApp con tu nombre y el día que elegiste (sábado 9 o domingo 10 de enero). Te enviaremos la ubicación y las indicaciones para llegar.</p>
-<a class="btn" id="wa" href="#" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+<p>Para terminar, escríbenos por WhatsApp con tu nombre y el día que elegiste: sábado 16, domingo 17, sábado 30 o domingo 31 de enero. Te enviaremos la ubicación y las indicaciones para llegar.</p>
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener">Confirmar mi día por WhatsApp</a>
 <small>Coloreando Corazones · Oriente Antioqueño</small>
 </main>
 <script src="/lettering.js"></script>
 <script>
 const NS='http://www.w3.org/2000/svg';document.querySelectorAll('.rz').forEach(el=>{const svg=document.createElementNS(NS,'svg');el.appendChild(svg);const w=drawRaiz(svg,el.dataset.t,{x:0,y:100,cap:100,color:getComputedStyle(el).color,track:40,seed:7});svg.setAttribute('viewBox',`-20 -55 ${w+40} 185`);svg.style.width=((w+40)/100)+'em'});
-document.getElementById('wa').href='https://wa.me/573206995821?text='+encodeURIComponent('Hola Aleja, acabo de pagar el retiro Sanación del Niño Interior por la página. Mi nombre es: ___ y elegí el día: ___');
+document.getElementById('wa').href='https://wa.me/573206995821?text='+encodeURIComponent('Hola Aleja, acabo de pagar el retiro Sanación del Niño Interior por la página. Mi nombre es: ___ y elegí el día (16, 17, 30 o 31 de enero): ___');
 /* aquí se dispara la compra del píxel cuando lo instalemos */
 </script></body></html>
