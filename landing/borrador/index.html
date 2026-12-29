@@ -90,6 +90,11 @@ section{position:relative}
 .pill .ic svg{width:28px;height:28px;stroke:var(--brown);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .pill h3{margin:0 0 8px;font:500 clamp(23px,2.4vw,27px)/1.25 'Google Sans';color:#3A2A20}
 .pill p{margin:0;font-size:20px;color:#4C3A30}
+.steps{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;text-align:left}
+.steps .n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--sand);color:var(--brown);font:700 20px 'Google Sans';margin-bottom:16px}
+.quote{margin:48px auto 0;max-width:720px;font:italic 400 clamp(22px,2.4vw,28px)/1.5 'Google Sans';color:#5A3420}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.steps{grid-template-columns:1fr;gap:12px}.steps .pill{display:grid;grid-template-columns:46px 1fr;column-gap:16px;padding:22px 20px}.steps .n{margin:0;grid-row:span 2}.steps h3{margin-bottom:4px}}
 .reassure{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:44px}
 .reassure span{background:#E3D9C0;border-radius:999px;padding:12px 22px;font-size:19px}
 /* ---------- TESTIMONIOS (arena) ---------- */
@@ -236,16 +241,19 @@ footer a{color:#F6D9A8}
 
 <!-- 3 · QUÉ VIVIRÁS -->
 <section class="s-vivir" id="vivir"><div class="edge-top" data-edge="#EDE7D6" data-seed="5"></div><div class="wrap c">
- <p class="kick rv">El retiro</p>
+ <p class="kick rv">Lo que vas a vivir</p>
  <h2 class="rz h2 rv" data-t="UN DÍA PARA|VOLVER A TI" data-tm="UN DÍA|PARA VOLVER|A TI" data-tr="40" aria-label="Un día para volver a ti"></h2>
- <p class="lead rv">Un día completo en la naturaleza del Oriente Antioqueño, en un grupo pequeño y cuidado, para reencontrarte con el niño que fuiste y mirarte con la ternura que quizá nadie te enseñó a darte.</p>
- <div class="pillars">
-  <div class="pill rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div><h3>Reencuentro con tu niño interior</h3><p>Dinámicas vivenciales para escuchar lo que esa parte de ti lleva años guardando.</p></div>
-  <div class="pill rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20c4-1 6-4 7-8l3-7 3 3-7 3c-4 1-7 3-8 7z"/><circle cx="17" cy="6" r="1"/></svg></div><h3>Arte, juego y color</h3><p>Volver a crear sin juicio, como cuando eras pequeño, para expresar lo que las palabras no alcanzan.</p></div>
-  <div class="pill rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M8 11h8M8 15h6"/></svg></div><h3>Escritura y reflexión</h3><p>Momentos para mirar tu historia con calma y llevarte claridad sobre lo que quieres soltar.</p></div>
-  <div class="pill rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M5 20c1-4 3.5-6 7-6s6 2 7 6M8 12l-3 2M16 12l3 2"/></svg></div><h3>Meditación guiada y cierre</h3><p>Un cierre en círculo para integrar lo vivido y volver a casa con herramientas para seguir.</p></div>
- </div>
- <div class="reassure rv"><span>No necesitas experiencia previa</span><span>Participas a tu ritmo</span><span>Almuerzo y snack incluidos</span></div>
+ <p class="lead rv">Un día completo en la naturaleza del Oriente Antioqueño, en un grupo pequeño y cuidado, guiado paso a paso por Alejandra.</p>
+ <ol class="steps">
+  <li class="pill rv"><span class="n">1</span><h3>Descubre lo que te impide avanzar</h3><p>Una inmersión profunda para entender el origen de tu dolor y aquello que, sin saberlo, te mantiene atado al pasado.</p></li>
+  <li class="pill rv"><span class="n">2</span><h3>El encuentro con tu silencio interior</h3><p>Una ceremonia de rapé, desde el respeto a su tradición ancestral, para dejar de huir de ti y soltar la resistencia a tu historia.</p></li>
+  <li class="pill rv"><span class="n">3</span><h3>Aprender a sostenerte</h3><p>Una inmersión en hielo, no para demostrar cuánto aguantas, sino para aprender a acompañarte en la incomodidad, escuchando tu cuerpo y respetando tus límites.</p></li>
+  <li class="pill rv"><span class="n">4</span><h3>Reconciliarte contigo</h3><p>Experiencias vivenciales para soltar los juicios que construiste sobre ti y volver a mirarte con ternura.</p></li>
+  <li class="pill rv"><span class="n">5</span><h3>Volver al origen para ordenar la vida</h3><p>Con la bebida ancestral de caguana y una meditación guiada, un encuentro con mamá y papá para darle un lugar a tu historia.</p></li>
+  <li class="pill rv"><span class="n">6</span><h3>Darle un nuevo lugar a la vida</h3><p>Escritura consciente y un cierre muy especial para agradecer lo vivido, celebrar y volver a casa con una mirada nueva.</p></li>
+ </ol>
+ <p class="quote rv">“Después de tanto tiempo intentando resolver la vida, quizás sea momento de empezar a disfrutarla.”</p>
+ <div class="reassure rv"><span>No necesitas experiencia previa</span><span>Participas a tu ritmo</span><span>Almuerzo y snack incluidos</span><span>Grupo de máximo 20 personas</span></div>
 </div></section>
 
 <!-- 4 · TESTIMONIOS -->
@@ -268,10 +276,9 @@ footer a{color:#F6D9A8}
    <p class="name">Alejandra Hernández</p>
    <p class="role">Facilitadora de procesos de transformación emocional</p>
    <div class="chips"><span>6 años acompañando procesos</span><span>Espacios individuales y grupales</span></div>
-   <p>Durante años mi vida estuvo guiada por los miedos, los apegos y la inseguridad. Vivía en desorden emocional, afectivo y financiero, hasta que entendí que no podía darle a mi hijo la estabilidad que necesitaba si primero no aprendía a construirla dentro de mí.</p>
-   <p>Ese camino me mostró que la vida es mucho más simple de lo que nuestra mente, cargada de historias dolorosas, nos deja ver.</p>
-   <p>Hoy acompaño a mujeres y hombres a comprender la raíz de su malestar y abrir camino hacia una vida más consciente, ordenada y en paz. Integro herramientas de bioreprogramación y exploración del árbol genealógico.</p>
-   <p>Me reconozco como un instrumento de Dios: confío en lo que he aprendido, pero sobre todo en el amor que se manifiesta a través de mi mirada, mis palabras y mis manos cuando acompañan otros corazones.</p>
+   <p>Durante años mi vida estuvo guiada por los miedos, los apegos y la inseguridad, hasta que entendí que no podía darle a mi hijo la estabilidad que necesitaba si primero no la construía dentro de mí.</p>
+   <p>Hoy acompaño a mujeres y hombres a comprender la raíz de su malestar y a abrir camino hacia una vida más consciente, ordenada y en paz, integrando bioreprogramación y exploración del árbol genealógico.</p>
+   <p>Me reconozco como un instrumento de Dios: confío en lo que he aprendido, pero sobre todo en el amor que se manifiesta a través de mi mirada, mis palabras y mis manos.</p>
   </div>
  </div>
  <blockquote class="rv">“Cuando ordenamos nuestra vida y volvemos al amor, recordamos que vivir también puede ser simple, hermoso y profundamente pleno.”<cite>Alejandra Hernández</cite></blockquote>
@@ -326,6 +333,7 @@ footer a{color:#F6D9A8}
   <details class="rv"><summary>¿Tengo que contar mi historia frente a todos?</summary><p>No. Participas a tu ritmo y compartes solo lo que quieras compartir.</p></details>
   <details class="rv"><summary>¿Necesito experiencia previa?</summary><p>No. El retiro está pensado tanto para quien da su primer paso como para quien ya ha hecho otros procesos.</p></details>
   <details class="rv"><summary>¿Es terapia o algo esotérico?</summary><p>Es un espacio vivencial de autoconocimiento, guiado por Alejandra Hernández. No es terapia psicológica ni reemplaza la atención médica o psicológica. Si durante el día aparece algo que necesite más acompañamiento, te orientamos sobre cómo seguir.</p></details>
+  <details class="rv"><summary>¿Y si tengo alguna condición de salud o estoy embarazada?</summary><p>Cuéntanoslo al reservar. Algunas experiencias del día, como la inmersión en hielo o el rapé, pueden no ser adecuadas en ciertas condiciones (embarazo, problemas del corazón o de presión, entre otras). Te orientamos para que vivas el día de forma segura.</p></details>
   <details class="rv"><summary>¿Puedo ir con alguien?</summary><p>Sí. La opción Acompañada es para dos personas por $900.000: tu mamá, tu pareja, tu hermana, un amigo o una amiga.</p></details>
   <details class="rv"><summary>¿Dónde es exactamente y cómo llego?</summary><p>Es en el Oriente Antioqueño. Al confirmar tu reserva te enviamos la ubicación exacta y las indicaciones para llegar.</p></details>
   <details class="rv"><summary>¿Cómo pago? ¿Puedo pagar con tarjeta?</summary><p>Puedes pagar por transferencia o con tarjeta de crédito o débito. También puedes separar tu cupo con un abono de $200.000 y pagar el resto antes del retiro. Escríbenos por WhatsApp y te enviamos los datos.</p></details>
