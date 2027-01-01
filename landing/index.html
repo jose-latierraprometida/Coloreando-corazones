@@ -42,12 +42,13 @@ section{position:relative}
 #front .fill{height:250vh;background:var(--fg)}
 .mist{position:absolute;left:-20%;width:140%;height:14%;background:radial-gradient(ellipse at center,rgba(255,248,236,.85),rgba(255,248,236,0) 70%);filter:blur(6px);will-change:transform,opacity}
 .title{position:absolute;left:0;right:0;top:0;padding:max(5svh,22px) 16px 0;text-align:center;will-change:transform,opacity,filter;z-index:5}
-.brand{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:#7A3E28;margin:0 0 1.6svh}
+.brand{font-size:clamp(15px,1.3vw,18px);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#7A3E28;margin:0 0 2.2svh}.brand i{font-style:normal;margin:0 .5em;opacity:.6}
 .eyeb{display:flex;gap:14px;align-items:center;justify-content:center;font-size:clamp(20px,2.4vw,30px);color:#7A3E28}
 .eyeb .rz svg{display:inline-block}
 .sd{font-style:italic;font-size:clamp(22px,2.6vw,32px);color:#5A3420}
-.t1{font-size:clamp(64px,min(10vw,11svh),140px);color:#3A2A20;margin-top:4px}
-.t2{font-size:clamp(28px,min(4vw,5svh),52px);color:#8E4A30;margin-top:10px}
+.t1{font-size:clamp(58px,min(8.4vw,10.5svh),124px);color:#3A2A20;margin-top:.6svh;line-height:1}
+.t2{font-size:clamp(30px,min(4.2vw,5.4svh),58px);color:#8E4A30;line-height:1}
+.title .rz svg{display:block;margin:0 auto}
 /* VSL en un arco */
 .vsl{position:absolute;left:50%;top:var(--vt,33svh);width:var(--vw,min(90vw,700px,calc(34svh*16/9)));aspect-ratio:16/9;translate:-50% 0;z-index:5;will-change:transform,opacity}
 .vsl .frame{position:relative;width:100%;height:100%;border-radius:999px 999px 22px 22px / 62% 62% 22px 22px;overflow:hidden;background:#3A2A20;box-shadow:0 30px 70px -30px rgba(76,45,26,.65),0 0 0 6px rgba(255,248,236,.55);transition:border-radius .6s}
@@ -192,7 +193,8 @@ footer a{color:#F6D9A8}
  .tier.feat{order:-1}
  .days{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:600px){body{font-size:19px}.eyeb{gap:10px}.vsl.mini{bottom:92px}}
+@media(max-width:600px){body{font-size:19px}.vsl.mini{bottom:92px}.brand{font-size:14px;line-height:1.7}.brand i{display:none}.brand span{display:block}#facts b{display:block}#facts i{display:none}}
+#facts i{font-style:normal}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hint i,.vsl .play b{animation:none}html{scroll-behavior:auto}}
 </style></head><body>
 
@@ -205,11 +207,10 @@ footer a{color:#F6D9A8}
  <div class="layer" id="mid"></div>
  <div class="layer" id="near"></div>
  <header class="title" id="title">
-  <p class="brand">Coloreando Corazones</p>
+  <p class="brand"><span>Coloreando Corazones</span> <i>·</i> <span>Retiro de un día</span></p>
   <h1 style="margin:0;font-size:inherit" aria-label="Retiro Sanación del Niño Interior">
-   <div class="eyeb"><span class="rz" data-t="RETIRO" data-tr="90"></span><span class="sd">sanación del</span></div>
-   <div class="rz t1" data-t="NIÑO" data-tr="40"></div>
-   <div class="rz t2" data-t="INTERIOR" data-tr="95"></div>
+   <div class="rz t2" data-t="SANACIÓN DEL" data-tr="40"></div>
+   <div class="rz t1" data-t="NIÑO INTERIOR" data-tm="NIÑO|INTERIOR" data-tr="40"></div>
   </h1>
  </header>
  <div class="vsl" id="vsl">
@@ -220,7 +221,7 @@ footer a{color:#F6D9A8}
    <button class="x" id="vslx" aria-label="Cerrar video">×</button>
   </div>
  </div>
- <p class="facts" id="facts"><b>16, 17, 30 y 31 de enero</b> · Oriente Antioqueño</p>
+ <p class="facts" id="facts"><b>16, 17, 30 y 31 de enero</b><i> · </i>Oriente Antioqueño</p>
  <div class="layer" id="front"></div>
  <div class="hint" id="hint">Desliza<i></i></div>
 </div></div>
