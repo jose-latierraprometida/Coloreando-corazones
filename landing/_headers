@@ -1,0 +1,9 @@
+# Cloudflare Pages: caché largo para video e imágenes
+/video/*
+  Cache-Control: public, max-age=604800
+/img/*
+  Cache-Control: public, max-age=604800
+/*.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+/*.ts
+  Content-Type: video/mp2t
