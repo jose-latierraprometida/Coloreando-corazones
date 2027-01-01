@@ -1,10 +1,14 @@
 {
-  // Cloudflare: publica la carpeta "landing" como sitio estático (sin compilar nada)
+  // Cloudflare: publica la carpeta "landing" como sitio estático.
+  // worker.js solo atiende los videos de testimonios (soporte de Range para iPhone).
   "name": "retiro-coloreando-corazones",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./landing",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
+    "not_found_handling": "none",
+    "run_worker_first": ["/video/testimonios/*"]
   }
 }
